@@ -1,0 +1,15 @@
+# Generated GitHub Pages staging directory
+/_site/
+
+# Downloaded Siemens iX demo dependencies
+/browserpom/vendor/siemens-ix/
+/browserpom/vendor/siemens-ix-icons/
+
+# Local presentation notes
+/browserpom/notes.md
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

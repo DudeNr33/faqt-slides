@@ -1,2 +1,3 @@
-# faqt-slides
-Slides for the Franken Automation &amp; Quality Test user group
+# FAQT Slides
+
+Unterlagen für die *Franken Automation & Quality Test* User Group.

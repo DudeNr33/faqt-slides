@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Object Model in Robot Framework – Wartbarkeit und Wiederverwendbarkeit mit BrowserPOM</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, sans-serif;
+      color: #f0f4f6;
+      background: #10171c;
+      --accent: #85ebd2;
+      --muted: #afbec6;
+      --gutter: clamp(1.25rem, 6vw, 7rem);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: radial-gradient(ellipse at 90% 5%, #1a3437, transparent 60%);
+    }
+
+    main {
+      display: grid;
+      padding: .875rem var(--gutter);
+    }
+
+    .slide:not([hidden]) {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      row-gap: clamp(.75rem, 1vw, 1.5rem);
+      min-width: 0;
+    }
+
+    .slide > :nth-child(2) {
+      align-self: center;
+      min-width: 0;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    .presentation-title {
+      grid-row: 1 / -1;
+      align-self: center;
+    }
+
+    .presentation-title span {
+      display: block;
+      margin-top: .5em;
+      color: var(--accent);
+      font-size: clamp(1.25rem, 3vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -.03em;
+    }
+
+    .todo {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      line-height: 1.5;
+    }
+
+    .todo strong { color: var(--accent); }
+
+    .slide h2 {
+      overflow-wrap: anywhere;
+    }
+
+    .slide > .motivation-step:not([hidden]) {
+      display: grid;
+      align-self: stretch;
+      align-content: center;
+    }
+
+    .slide > :is(.login-example, .suite-example):not([hidden]) {
+      align-content: start;
+    }
+
+    :is(.login-example, .suite-example) .login-example-grid > :first-child {
+      align-self: start;
+    }
+
+    .login-example-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: clamp(1rem, 3vw, 3rem);
+      align-items: center;
+    }
+
+    .ui-components-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: clamp(1rem, 3vw, 3rem);
+      align-items: center;
+    }
+
+    .ix-select-notes {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .ix-select-notes ul {
+      display: grid;
+      gap: .75rem;
+      margin: 0;
+      padding-inline-start: 1.25rem;
+    }
+
+    .ix-select-notes a { color: var(--accent); }
+
+    .ix-select-notes .robot-test {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .ix-select-code {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .ix-select-code h3 { margin: 0 0 .5rem; }
+    .ix-select-code .robot-test {
+      padding: clamp(.75rem, 1.25vw, 1rem);
+      font-size: clamp(.75rem, 1.15vw, 1rem);
+    }
+    .ix-select-code a { color: var(--accent); }
+
+    .ix-select-demo {
+      display: block;
+      width: 100%;
+      height: 22rem;
+      border: 1px solid #455861;
+      border-radius: .75rem;
+      background: #121e24;
+    }
+
+    .ix-overview {
+      display: grid;
+      gap: .5rem;
+    }
+
+    .ix-overview iframe {
+      display: block;
+      width: 100%;
+      height: 74dvh;
+      border: 1px solid #455861;
+      border-radius: .75rem;
+      background: #121e24;
+    }
+
+    .ix-overview a {
+      justify-self: start;
+      color: var(--accent);
+    }
+
+    .robot-test, .login-preview {
+      margin: 0;
+      border: 1px solid #455861;
+      border-radius: .75rem;
+      background: #121e24;
+    }
+
+    .robot-test {
+      padding: clamp(.875rem, 2vw, 1.75rem);
+      overflow-x: auto;
+      font: clamp(.75rem, 1.15vw, 1.125rem)/1.65 "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    .robot-test .current-step {
+      display: inline-block;
+      min-width: 100%;
+      background: #24434a;
+      box-shadow: inset 3px 0 var(--accent);
+    }
+
+    .login-preview input.active-field {
+      border-color: var(--accent);
+      outline: 1px solid var(--accent);
+    }
+
+    .login-preview button.pressed {
+      transform: translateY(2px);
+      filter: brightness(.8);
+    }
+
+    .login-preview > * { grid-area: 1 / 1; }
+
+    #login-form-preview[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+
+    .login-success {
+      align-self: center;
+      justify-self: center;
+      margin: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .robot-test mark {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .login-preview {
+      display: grid;
+      width: min(100%, 24rem);
+      justify-self: center;
+      padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .login-preview h3 { margin: 0 0 1.25rem; }
+
+    .login-preview label {
+      display: block;
+      margin: 0 0 .875rem;
+    }
+
+    .login-preview input {
+      display: block;
+      width: 100%;
+      margin-top: .375rem;
+      padding: .625rem .75rem;
+      border: 1px solid #455861;
+      border-radius: .375rem;
+      background: #10171c;
+      color: inherit;
+      font: inherit;
+    }
+
+    .login-preview button {
+      width: 100%;
+      border: 0;
+      background: var(--accent);
+      color: #10171c;
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      .login-example-grid,
+      .ui-components-grid,
+      .ix-select-code { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    :is(.login-example, .suite-example) .robot-test {
+      position: relative;
+      padding: clamp(.75rem, 1.5vw, 1.25rem);
+      height: 60dvh;
+      font-size: clamp(.75rem, 1.1vw, 1rem);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 761px) {
+      :is(.login-example, .suite-example) .robot-test {
+        height: max(12rem, calc(100dvh - 9rem));
+      }
+    }
+
+    .resource-files {
+      min-width: 0;
+      display: grid;
+      gap: .625rem;
+    }
+
+    .resource-files .robot-test {
+      padding: .5rem 1rem;
+      font-size: clamp(.75rem, 1.05vw, 1rem);
+      line-height: 1.25;
+    }
+
+    .resource-files h3 {
+      margin: 0 0 .375rem;
+      font-size: .875rem;
+    }
+
+    .resource-definition .robot-test { border-color: var(--accent); }
+
+    .login-flow-options {
+      display: grid;
+      align-items: start;
+    }
+
+    .login-flow-options > * { grid-area: 1 / 1; }
+
+    .login-flow-old { visibility: hidden; }
+
+    .login-flow-social {
+      display: grid;
+      gap: .625rem;
+    }
+
+    .login-flow-social[hidden] { display: none; }
+
+    .login-flow-social button {
+      min-height: 2.5rem;
+      height: auto;
+      padding: .375rem .5rem;
+      border: 1px solid #455861;
+      background: #10171c;
+      color: inherit;
+      font-size: .875rem;
+    }
+
+    .login-flow-slide .login-flow-social button:disabled { opacity: 1; }
+
+    .login-flow-enter {
+      float: right;
+      visibility: hidden;
+      padding: 0 .375rem;
+      border-radius: .25rem;
+      background: var(--accent);
+      color: #10171c;
+    }
+
+    .login-flow-slide[data-phase="enter"] .login-flow-enter { visibility: visible; }
+
+    .login-flow-warning {
+      margin: 0;
+      visibility: hidden;
+      color: #ffb7aa;
+      font-size: .875rem;
+    }
+
+    .login-flow-slide[data-phase="complete"] .login-flow-warning { visibility: visible; }
+
+    .login-flow-slide[data-phase="complete"] .outdated-step {
+      background: #472a2a;
+      color: #ffb7aa;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .login-flow-slide[data-stage="form"]:not([hidden]) .login-flow-old {
+        animation: hide-login-fields .65s 1s ease-in both;
+      }
+
+      .login-flow-slide[data-stage="form"]:not([hidden]) .login-flow-social {
+        animation: show-social-login .7s 1.75s ease-out both;
+      }
+
+      .login-flow-slide:not([hidden]) .login-flow-password:not([hidden]) {
+        animation: show-social-login .45s ease-out both;
+      }
+    }
+
+    @keyframes hide-login-fields {
+      from { opacity: 1; visibility: visible; }
+      to { opacity: 0; visibility: hidden; transform: translateY(-.4rem); }
+    }
+
+    @keyframes show-social-login {
+      from { opacity: 0; visibility: hidden; transform: translateY(.5rem); }
+      to { opacity: 1; visibility: visible; }
+    }
+
+    .suite-refactored { --locator-arrival: 1850ms; }
+
+    .locator-in-flight {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: .2rem;
+      background: #24434a;
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .suite-refactored:not([hidden]) .suite-variables {
+        animation: reveal-variables 1.25s .65s ease-out both;
+      }
+
+      .suite-refactored:not([hidden]) mark {
+        animation: reveal-references 1.2s var(--locator-arrival) ease-out forwards;
+      }
+
+      .suite-refactored mark {
+        display: inline-grid;
+      }
+
+      .suite-refactored mark > * {
+        grid-area: 1 / 1;
+      }
+
+      .suite-refactored:not([hidden]) .literal-locator {
+        animation: hide-literal-locator var(--locator-arrival) step-end both;
+      }
+
+      .suite-refactored:not([hidden]) :is(.locator-reference, .locator-destination) {
+        animation: show-locator-reference var(--locator-arrival) step-end both;
+      }
+    }
+
+    .literal-locator { visibility: hidden; }
+
+    @keyframes hide-literal-locator {
+      from { visibility: visible; }
+      to { visibility: hidden; }
+    }
+
+    @keyframes show-locator-reference {
+      from { visibility: hidden; }
+      to { visibility: visible; }
+    }
+
+    @keyframes reveal-variables {
+      from { opacity: 0; }
+    }
+
+    @keyframes reveal-references {
+      from { color: inherit; background: #24434a; }
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: clamp(.375rem, 1.2vw, .875rem);
+      padding: .375rem var(--gutter);
+      border-top: 1px solid #314148;
+      background: #10171c;
+    }
+
+    progress {
+      appearance: none;
+      width: 100%;
+      height: .25rem;
+      border: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #455861;
+      accent-color: var(--accent);
+    }
+
+    progress::-webkit-progress-bar { background: #455861; }
+    progress::-webkit-progress-value { background: var(--accent); }
+    progress::-moz-progress-bar { background: var(--accent); }
+
+    output {
+      color: var(--muted);
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    button {
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid #455861;
+      border-radius: .5rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="slide" aria-labelledby="title">
+      <h1 id="title" class="presentation-title">Page Object Model in Robot Framework <span>Wartbarkeit und Wiederverwendbarkeit mit BrowserPOM</span></h1>
+    </section>
+    <section class="slide" aria-labelledby="why-page-objects" hidden>
+      <h2 id="why-page-objects">Warum überhaupt Page Object Model?</h2>
+      <section class="motivation-step login-example" aria-label="Ein Login-Test mit direkten Locators">
+        <div class="login-example-grid">
+          <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Test"><code>*** Settings ***
+Library    Browser
+
+*** Test Cases ***
+Mia kann sich anmelden
+<span data-login-step>    New Page     https://example.test/login</span>
+<span data-login-step>    Fill Text    <mark>id=username</mark>    mia</span>
+<span data-login-step>    Fill Secret  <mark>id=password</mark>    %LOGIN_PASSWORD</span>
+<span data-login-step>    Click        <mark>id=submit</mark></span>
+<span data-login-step>    Get Text     id=welcome    ==    Willkommen, mia!</span></code></pre>
+
+          <div class="login-preview" aria-label="Vorschau des Login-Ablaufs">
+            <div id="login-form-preview">
+              <h3>Anmelden</h3>
+              <label for="username">Benutzername
+                <input id="username" type="text" readonly tabindex="-1">
+              </label>
+              <label for="password">Passwort
+                <input id="password" type="password" readonly tabindex="-1">
+              </label>
+              <button id="submit" type="button" disabled>Anmelden</button>
+            </div>
+            <p id="welcome" class="login-success" hidden>Willkommen, mia!</p>
+          </div>
+        </div>
+      </section>
+      <section class="motivation-step suite-example" aria-label="Mehrere Testfälle in einer Suite" hidden>
+        <div class="login-example-grid">
+          <div>
+            <div class="suite-duplicated">
+              <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Tests"><code>*** Settings ***
+Library       Browser
+Test Setup    New Page    https://example.test/login
+
+*** Test Cases ***
+Mia kann sich anmelden
+    Fill Text      <mark>id=username</mark>    mia
+    Fill Secret    <mark>id=password</mark>    %LOGIN_PASSWORD
+    Click          <mark>id=submit</mark>
+    # ...
+
+Mia kann ihr Profil öffnen
+    Fill Text      <mark>id=username</mark>    mia
+    Fill Secret    <mark>id=password</mark>    %LOGIN_PASSWORD
+    Click          <mark>id=submit</mark>
+    # ...
+
+Noah kann seine Bestellungen sehen
+    Fill Text      <mark>id=username</mark>    noah
+    Fill Secret    <mark>id=password</mark>    %NOAH_LOGIN_PASSWORD
+    Click          <mark>id=submit</mark>
+    # ...</code></pre>
+            </div>
+            <div class="suite-refactored" hidden>
+              <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Tests"><code>*** Settings ***
+Library       Browser
+Test Setup    New Page    https://example.test/login
+
+<span class="suite-variables">*** Variables ***
+${USERNAME_INPUT}     <span class="locator-destination">id=username</span>
+${PASSWORD_INPUT}     <span class="locator-destination">id=password</span>
+${SUBMIT_BUTTON}      <span class="locator-destination">id=submit</span></span>
+
+*** Test Cases ***
+Mia kann sich anmelden
+    Fill Text      <mark><span class="literal-locator">id=username</span><span class="locator-reference">${USERNAME_INPUT}</span></mark>    mia
+    Fill Secret    <mark><span class="literal-locator">id=password</span><span class="locator-reference">${PASSWORD_INPUT}</span></mark>    %LOGIN_PASSWORD
+    Click          <mark><span class="literal-locator">id=submit</span><span class="locator-reference">${SUBMIT_BUTTON}</span></mark>
+    # ...
+
+Mia kann ihr Profil öffnen
+    Fill Text      <mark><span class="literal-locator">id=username</span><span class="locator-reference">${USERNAME_INPUT}</span></mark>    mia
+    Fill Secret    <mark><span class="literal-locator">id=password</span><span class="locator-reference">${PASSWORD_INPUT}</span></mark>    %LOGIN_PASSWORD
+    Click          <mark><span class="literal-locator">id=submit</span><span class="locator-reference">${SUBMIT_BUTTON}</span></mark>
+    # ...
+
+Noah kann seine Bestellungen sehen
+    Fill Text      <mark><span class="literal-locator">id=username</span><span class="locator-reference">${USERNAME_INPUT}</span></mark>    noah
+    Fill Secret    <mark><span class="literal-locator">id=password</span><span class="locator-reference">${PASSWORD_INPUT}</span></mark>    %NOAH_LOGIN_PASSWORD
+    Click          <mark><span class="literal-locator">id=submit</span><span class="locator-reference">${SUBMIT_BUTTON}</span></mark>
+    # ...</code></pre>
+            </div>
+          </div>
+          <div class="login-preview" role="group" aria-label="Statische Vorschau des Login-Formulars">
+            <div>
+              <h3>Anmelden</h3>
+              <label>Benutzername
+                <input type="text" readonly tabindex="-1">
+              </label>
+              <label>Passwort
+                <input type="password" readonly tabindex="-1">
+              </label>
+              <button type="button" disabled>Anmelden</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="motivation-step resource-example" aria-label="Locators für mehrere Testsuiten" hidden>
+        <div class="login-example-grid">
+          <div class="resource-files">
+            <div class="resource-definition">
+              <h3 id="login-locators-file"><code>LoginLocators.resource</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="login-locators-file"><code>*** Variables ***
+${USERNAME_INPUT}    id=username
+${PASSWORD_INPUT}    id=password
+${SUBMIT_BUTTON}     id=submit</code></pre>
+            </div>
+            <div>
+              <h3 id="profile-suite-file"><code>Profil.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="profile-suite-file"><code>*** Settings ***
+Library     Browser
+<mark>Resource    LoginLocators.resource</mark>
+Test Setup  New Page    https://example.test/login
+
+*** Test Cases ***
+Mia kann ihr Profil öffnen
+    Fill Text      ${USERNAME_INPUT}    mia
+    Fill Secret    ${PASSWORD_INPUT}    %LOGIN_PASSWORD
+    Click          ${SUBMIT_BUTTON}
+    # ...</code></pre>
+            </div>
+            <div>
+              <h3 id="orders-suite-file"><code>Bestellungen.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="orders-suite-file"><code>*** Settings ***
+Library     Browser
+<mark>Resource    LoginLocators.resource</mark>
+Test Setup  New Page    https://example.test/login
+
+*** Test Cases ***
+Noah kann seine Bestellungen sehen
+    Fill Text      ${USERNAME_INPUT}    noah
+    Fill Secret    ${PASSWORD_INPUT}    %NOAH_LOGIN_PASSWORD
+    Click          ${SUBMIT_BUTTON}
+    # ...</code></pre>
+            </div>
+          </div>
+          <div class="login-preview" role="group" aria-label="Statische Vorschau des Login-Formulars">
+            <div>
+              <h3>Anmelden</h3>
+              <label>Benutzername
+                <input type="text" readonly tabindex="-1">
+              </label>
+              <label>Passwort
+                <input type="password" readonly tabindex="-1">
+              </label>
+              <button type="button" disabled>Anmelden</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="motivation-step login-flow-slide resource-example" aria-label="Der Login-Ablauf ändert sich" hidden>
+        <div class="login-example-grid">
+          <div class="resource-files">
+            <div>
+              <h3 id="old-profile-suite-file"><code>Profil.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="old-profile-suite-file"><code>*** Settings ***
+Library     Browser
+<mark>Resource    LoginLocators.resource</mark>
+Test Setup  New Page    https://example.test/login
+
+*** Test Cases ***
+Mia kann ihr Profil öffnen
+    Fill Text      ${USERNAME_INPUT}    mia
+<span class="outdated-step">    Fill Secret    ${PASSWORD_INPUT}    %LOGIN_PASSWORD</span>
+    Click          ${SUBMIT_BUTTON}
+    # ...</code></pre>
+            </div>
+            <div>
+              <h3 id="old-orders-suite-file"><code>Bestellungen.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="old-orders-suite-file"><code>*** Settings ***
+Library     Browser
+<mark>Resource    LoginLocators.resource</mark>
+Test Setup  New Page    https://example.test/login
+
+*** Test Cases ***
+Noah kann seine Bestellungen sehen
+    Fill Text      ${USERNAME_INPUT}    noah
+<span class="outdated-step">    Fill Secret    ${PASSWORD_INPUT}    %NOAH_LOGIN_PASSWORD</span>
+    Click          ${SUBMIT_BUTTON}
+    # ...</code></pre>
+            </div>
+            <p class="login-flow-warning">Beide Tests scheitern bei <code>Fill Secret</code>. Vor der Passwortabfrage fehlt der Druck auf Enter.</p>
+          </div>
+          <div class="login-preview" role="group" aria-label="Vorschau der Änderung am Login-Formular">
+            <div>
+              <h3>Anmelden</h3>
+              <label>Benutzername <kbd class="login-flow-enter">Enter ↵</kbd>
+                <input class="login-flow-username" type="text" readonly tabindex="-1">
+              </label>
+              <div class="login-flow-options">
+                <div class="login-flow-old">
+                  <label>Passwort
+                    <input type="password" readonly tabindex="-1">
+                  </label>
+                  <button type="button" disabled>Anmelden</button>
+                </div>
+                <div class="login-flow-social">
+                  <button type="button" disabled>Mit GitHub anmelden</button>
+                  <button type="button" disabled>Mit Google anmelden</button>
+                </div>
+                <div class="login-flow-password" hidden>
+                  <label>Passwort
+                    <input class="login-flow-password-input" type="password" readonly tabindex="-1">
+                  </label>
+                  <button type="button" disabled>Anmelden</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="motivation-step" aria-label="Das erste Page Object" hidden>
+        <div class="login-example-grid">
+          <div class="resource-files">
+            <div class="resource-definition">
+              <h3 id="login-page-file"><code>LoginPage.resource</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="login-page-file"><code>*** Settings ***
+Library    Browser
+*** Variables ***
+${USERNAME_INPUT}    id=username
+${PASSWORD_INPUT}    id=password
+${SUBMIT_BUTTON}     id=submit
+*** Keywords ***
+<mark>Login User</mark>
+    [Arguments]    ${username}    ${password_ref}
+    New Page       https://example.test/login
+    Fill Text      ${USERNAME_INPUT}    ${username}
+    <mark>Press Keys     ${USERNAME_INPUT}    Enter</mark>
+    Fill Secret    ${PASSWORD_INPUT}    ${password_ref}
+    Click          ${SUBMIT_BUTTON}</code></pre>
+            </div>
+            <div>
+              <h3 id="page-profile-suite-file"><code>Profil.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="page-profile-suite-file"><code>*** Settings ***
+Resource    LoginPage.resource
+*** Test Cases ***
+Mia kann ihr Profil öffnen
+    <mark>Login User    mia    %LOGIN_PASSWORD</mark>
+    # ...</code></pre>
+            </div>
+            <div>
+              <h3 id="page-orders-suite-file"><code>Bestellungen.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="page-orders-suite-file"><code>*** Settings ***
+Resource    LoginPage.resource
+*** Test Cases ***
+Noah kann seine Bestellungen sehen
+    <mark>Login User    noah    %NOAH_LOGIN_PASSWORD</mark>
+    # ...</code></pre>
+            </div>
+          </div>
+          <div class="login-preview" role="group" aria-label="Login-Formular nach dem Druck auf Enter">
+            <div>
+              <h3>Anmelden</h3>
+              <label>Benutzername
+                <input type="text" value="mia" readonly tabindex="-1">
+              </label>
+              <label>Passwort
+                <input type="password" readonly tabindex="-1">
+              </label>
+              <button type="button" disabled>Anmelden</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="slide" aria-labelledby="ui-components" hidden>
+      <h2 id="ui-components">Wie lassen sich UI-Komponenten wiederverwenden?</h2>
+      <div class="ui-components-grid">
+        <div class="ix-select-notes">
+          <ul>
+            <li><strong>Neuer Locator in iX 2.0.</strong> Aus <code>.chevron-down-container</code> wurde <code>ix-icon-button[data-select-dropdown]</code> im Shadow DOM. <a href="https://unpkg.com/@siemens/ix@1.6.3/dist/collection/components/select/select.js" target="_blank" rel="noopener">iX 1.6</a> → <a href="https://unpkg.com/@siemens/ix@2.0.0/dist/collection/components/select/select.js" target="_blank" rel="noopener">iX 2.0</a></li>
+            <li><strong>Zusätzlicher Klick seit iX 5.1.</strong> Passt eine ausgewählte Anlage nicht mehr ins Feld, öffnet man erst <code>+N</code> und klickt dann auf das × der Anlage. <a href="https://unpkg.com/@siemens/ix@5.1.0/dist/collection/components/select/select.js" target="_blank" rel="noopener">iX 5.1</a></li>
+          </ul>
+          <pre class="robot-test" aria-label="Robot-Framework-Keyword"><code><mark>Anlage aus Auswahl entfernen</mark>    Verpackungsanlage</code></pre>
+          <p class="todo">Alle Seiten verwenden dasselbe Keyword. Locators und Klickfolge pflegen wir einmal in der Komponentenimplementierung.</p>
+        </div>
+        <iframe class="ix-select-demo" src="./demos/ix-select.html" title="Siemens iX 6.0 Mehrfachauswahl mit Überlaufmenü"></iframe>
+      </div>
+    </section>
+    <section class="slide" aria-labelledby="ix-select-implementation" hidden>
+      <h2 id="ix-select-implementation"><code>IXSelect</code> kapselt die Klickfolge</h2>
+      <div class="ix-select-code">
+        <div>
+          <h3 id="ix-select-old">iX 5.0 · direkt auf × klicken</h3>
+          <pre class="robot-test" tabindex="0" aria-labelledby="ix-select-old"><code>from json import dumps
+
+from BrowserPOM.uiobject import UIObject
+
+class IXSelect(UIObject):
+    def _remove_button(self, area, label):
+        name = dumps(
+            f"Entfernen {label}", ensure_ascii=False
+        )
+        button = UIObject(
+            f"css={area} button[aria-label={name}]",
+            parent=self,
+        )
+        return str(button)
+
+    def remove_selection(self, label):
+        button = self._remove_button(".chips", label)
+        self.browser.click(button)</code></pre>
+        </div>
+        <div>
+          <h3 id="ix-select-new">iX 6.0 · bei Bedarf zuerst +N öffnen</h3>
+          <pre class="robot-test" tabindex="0" aria-labelledby="ix-select-new"><code># In derselben Klasse ändert sich diese Methode.
+def remove_selection(self, label):
+    button = self._remove_button(".chips", label)
+    visible = f"{button}:visible"
+    <mark>if not self.browser.get_element_count(visible):</mark>
+        overflow = UIObject(
+            "css=.chip-overflow", parent=self
+        )
+        self.browser.click(str(overflow))
+        area = ".overflow-dropdown"
+        button = self._remove_button(area, label)
+
+    self.browser.click(button)</code></pre>
+          <p>Auf jeder Seite bleibt der Aufruf gleich.</p>
+          <pre class="robot-test" tabindex="0" aria-label="Aufruf auf der Seite"><code>page.anlagen.remove_selection("Verpackungsanlage")</code></pre>
+          <p>Gekürztes Beispiel mit dem Schaltflächennamen der Live-Demo. <a href="https://github.com/DudeNr33/robotframework-browserpom/blob/master/demo/Tile.py" target="_blank" rel="noopener">BrowserPOM-Democode</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="slide" aria-labelledby="ix-overview" hidden>
+      <h2 id="ix-overview">Siemens iX Komponenten</h2>
+      <div class="ix-overview">
+        <iframe src="https://ix.siemens.io/docs/components/overview" title="Komponentenübersicht von Siemens iX" loading="lazy"></iframe>
+        <a href="https://ix.siemens.io/docs/components/overview" target="_blank" rel="noopener">Komponentenübersicht in neuem Tab öffnen</a>
+      </div>
+    </section>
+    <section class="slide" aria-labelledby="browserpom" hidden>
+      <h2 id="browserpom">Vorstellung von BrowserPOM</h2>
+      <p class="todo"><strong>TODO</strong> · Diesen Abschnitt später ausarbeiten.</p>
+    </section>
+  </main>
+
+  <nav aria-label="Foliennavigation">
+    <button id="previous" type="button" aria-label="Vorherige Folie">←</button>
+    <progress id="progress" value="1" aria-label="Fortschritt der Präsentation"></progress>
+    <output id="position"></output>
+    <div>
+      <span id="motivation-navigation" hidden>
+        <button id="step-up" type="button" aria-label="Vorheriger Motivationsschritt">↑</button>
+        <button id="step-down" type="button" aria-label="Nächster Motivationsschritt">↓</button>
+      </span>
+      <button id="next" type="button" aria-label="Nächste Folie">→</button>
+    </div>
+  </nav>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const progress = document.querySelector('#progress');
+    const position = document.querySelector('#position');
+    let current = 0;
+    const suiteSlide = document.querySelector('.suite-example');
+    const suiteDuplicated = suiteSlide.querySelector('.suite-duplicated');
+    const suiteRefactored = suiteSlide.querySelector('.suite-refactored');
+
+    const loginSlide = document.querySelector('.login-example');
+    const loginSteps = [...loginSlide.querySelectorAll('[data-login-step]')];
+    const username = loginSlide.querySelector('#username');
+    const password = loginSlide.querySelector('#password');
+    const submit = loginSlide.querySelector('#submit');
+    const formPreview = loginSlide.querySelector('#login-form-preview');
+    const welcome = loginSlide.querySelector('#welcome');
+    const loginUsername = 'mia';
+    const loginPassword = 'beispielpasswort';
+    const loginPlaybackSpeed = 1.5;
+    const loginTypingDelay = 80;
+    let loginTimer;
+    let loginTypingTimer;
+
+    const loginFlowSlide = document.querySelector('.login-flow-slide');
+    const motivationSlide = document.querySelector('[aria-labelledby="why-page-objects"]');
+    const motivationPanels = [...motivationSlide.querySelectorAll('.motivation-step')];
+    const motivationSteps = motivationPanels.flatMap(panel =>
+      panel === suiteSlide || panel === loginFlowSlide
+        ? [{ panel }, { panel, secondStage: true }]
+        : [{ panel }],
+    );
+    const motivationNavigation = document.querySelector('#motivation-navigation');
+    const stepUp = document.querySelector('#step-up');
+    const stepDown = document.querySelector('#step-down');
+    let motivationStep = 0;
+    const flowUsername = loginFlowSlide.querySelector('.login-flow-username');
+    const flowSocial = loginFlowSlide.querySelector('.login-flow-social');
+    const flowPassword = loginFlowSlide.querySelector('.login-flow-password');
+    const flowPasswordInput = loginFlowSlide.querySelector('.login-flow-password-input');
+    const flowSubmit = flowPassword.querySelector('button');
+    const flowTimers = [];
+
+    function stopLoginFlow() {
+      flowTimers.forEach(timer => window.clearTimeout(timer));
+      flowTimers.length = 0;
+    }
+
+    function startLoginFlow(showNewFlow) {
+      stopLoginFlow();
+      loginFlowSlide.dataset.stage = showNewFlow ? 'login' : 'form';
+      delete loginFlowSlide.dataset.phase;
+      flowUsername.value = '';
+      flowPasswordInput.value = '';
+      flowUsername.classList.remove('active-field');
+      flowPasswordInput.classList.remove('active-field');
+      flowSubmit.classList.remove('pressed');
+      flowSocial.hidden = false;
+      flowPassword.hidden = true;
+
+      if (!showNewFlow) return;
+
+      function showPasswordStage() {
+        loginFlowSlide.dataset.phase = 'password';
+        flowUsername.classList.remove('active-field');
+        flowSocial.hidden = true;
+        flowPassword.hidden = false;
+      }
+
+      function completeFlow() {
+        flowSubmit.classList.remove('pressed');
+        loginFlowSlide.dataset.phase = 'complete';
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        flowUsername.value = loginUsername;
+        showPasswordStage();
+        flowPasswordInput.value = loginPassword;
+        completeFlow();
+        return;
+      }
+
+      function schedule(time, action) {
+        flowTimers.push(window.setTimeout(action, time));
+      }
+
+      function scheduleTyping(field, value, start, delay) {
+        schedule(start, () => field.classList.add('active-field'));
+        [...value].forEach((character, index) => {
+          schedule(start + (index + 1) * delay, () => { field.value += character; });
+        });
+        return start + value.length * delay;
+      }
+
+      const usernameTyped = scheduleTyping(flowUsername, loginUsername, 400, 140);
+      const enterPressed = usernameTyped + 300;
+      schedule(enterPressed, () => { loginFlowSlide.dataset.phase = 'enter'; });
+      const passwordShown = enterPressed + 450;
+      schedule(passwordShown, showPasswordStage);
+      const passwordTyped = scheduleTyping(flowPasswordInput, loginPassword, passwordShown + 500, 80);
+      const submitPressed = passwordTyped + 300;
+      schedule(submitPressed, () => {
+        flowPasswordInput.classList.remove('active-field');
+        flowSubmit.classList.add('pressed');
+      });
+      schedule(submitPressed + 450, completeFlow);
+    }
+
+    function typeLoginValue(field, value) {
+      let length = 0;
+      loginTypingTimer = window.setInterval(() => {
+        length += 1;
+        field.value = value.slice(0, length);
+        if (length === value.length) window.clearInterval(loginTypingTimer);
+      }, loginTypingDelay / loginPlaybackSpeed);
+    }
+
+    function animateLogin(step) {
+      window.clearInterval(loginTypingTimer);
+      loginSteps.forEach((line, index) => {
+        line.classList.toggle('current-step', index === step);
+      });
+
+      const signedIn = step === 4;
+      formPreview.hidden = signedIn;
+      welcome.hidden = !signedIn;
+      username.value = step > 1 ? loginUsername : '';
+      password.value = step > 2 ? loginPassword : '';
+      username.classList.toggle('active-field', step === 1);
+      password.classList.toggle('active-field', step === 2);
+      submit.classList.toggle('pressed', step === 3);
+
+      let stepDuration = signedIn ? 2200 : 1400;
+      if (step === 1 || step === 2) {
+        const [field, value] = step === 1 ? [username, loginUsername] : [password, loginPassword];
+        typeLoginValue(field, value);
+        stepDuration = Math.max(stepDuration, value.length * loginTypingDelay + 300);
+      }
+
+      loginTimer = window.setTimeout(
+        () => animateLogin((step + 1) % loginSteps.length),
+        stepDuration / loginPlaybackSpeed,
+      );
+    }
+
+    progress.max = slides.length;
+
+    function animateLocatorExtraction() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const codePanel = suiteRefactored.querySelector('.robot-test');
+      const panelRect = codePanel.getBoundingClientRect();
+      const destinations = new Map([...codePanel.querySelectorAll('.locator-destination')]
+        .map(value => [value.textContent, value.getBoundingClientRect()]));
+      const arrival = parseFloat(getComputedStyle(suiteRefactored).getPropertyValue('--locator-arrival'));
+
+      codePanel.querySelectorAll('.literal-locator').forEach((locator, index) => {
+        const source = locator.getBoundingClientRect();
+        const target = destinations.get(locator.textContent);
+        const value = document.createElement('span');
+        value.className = 'locator-in-flight';
+        value.textContent = locator.textContent;
+        value.setAttribute('aria-hidden', 'true');
+        value.style.left = `${source.left - panelRect.left - codePanel.clientLeft + codePanel.scrollLeft}px`;
+        value.style.top = `${source.top - panelRect.top - codePanel.clientTop + codePanel.scrollTop}px`;
+        codePanel.append(value);
+
+        const delay = 675 + index * 65;
+        value.animate([
+          { opacity: 0, transform: 'translate(0, 0)' },
+          { opacity: 1, offset: .12 },
+          { opacity: 1, transform: `translate(${target.left - source.left}px, ${target.top - source.top}px)` },
+        ], { delay, duration: arrival - delay, easing: 'ease-in-out', fill: 'backwards' })
+          .addEventListener('finish', () => value.remove());
+      });
+    }
+
+    function showSlide(index) {
+      const wasShowingSuiteVariables = !motivationSlide.hidden && !suiteSlide.hidden && !suiteRefactored.hidden;
+      const wasShowingLoginFlow = !motivationSlide.hidden && !loginFlowSlide.hidden;
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      const showingMotivation = slides[current] === motivationSlide;
+      const { panel, secondStage = false } = showingMotivation ? motivationSteps[motivationStep] : {};
+      const showSuiteVariables = panel === suiteSlide && secondStage;
+      slides.forEach((slide, slideIndex) => {
+        slide.hidden = slideIndex !== current;
+      });
+      motivationPanels.forEach(motivationPanel => {
+        motivationPanel.hidden = motivationPanel !== panel;
+      });
+      suiteDuplicated.hidden = showSuiteVariables;
+      suiteRefactored.hidden = !showSuiteVariables;
+      if (wasShowingSuiteVariables && !showSuiteVariables) {
+        suiteRefactored.querySelectorAll('.locator-in-flight').forEach(value => value.remove());
+      }
+      if (showSuiteVariables && !wasShowingSuiteVariables) animateLocatorExtraction();
+      if (panel === loginFlowSlide) {
+        const wasSecondStage = loginFlowSlide.dataset.stage === 'login';
+        if (!wasShowingLoginFlow || wasSecondStage !== secondStage) startLoginFlow(secondStage);
+      } else if (wasShowingLoginFlow) {
+        stopLoginFlow();
+      }
+      progress.value = current + 1;
+      position.value = `${current + 1} / ${slides.length}`;
+      position.setAttribute('aria-label', `Folie ${current + 1} von ${slides.length}`);
+      previous.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      motivationNavigation.hidden = !showingMotivation;
+      stepUp.disabled = motivationStep === 0;
+      stepDown.disabled = motivationStep === motivationSteps.length - 1;
+
+      if (panel === loginSlide) {
+        if (loginTimer === undefined) animateLogin(0);
+      } else {
+        window.clearTimeout(loginTimer);
+        window.clearInterval(loginTypingTimer);
+        loginTimer = undefined;
+      }
+    }
+
+    function move(direction) {
+      showSlide(current + direction);
+    }
+
+    function moveMotivation(direction) {
+      const destination = motivationStep + direction;
+      if (destination < 0 || destination >= motivationSteps.length) return;
+      const codeHadFocus = suiteSlide.contains(document.activeElement);
+      motivationStep = destination;
+      showSlide(current);
+      if (codeHadFocus && motivationSteps[destination].panel === suiteSlide) {
+        (suiteRefactored.hidden ? suiteDuplicated : suiteRefactored).querySelector('pre').focus();
+      }
+    }
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    stepUp.addEventListener('click', () => moveMotivation(-1));
+    stepDown.addEventListener('click', () => moveMotivation(1));
+
+    const selectDemo = document.querySelector('.ix-select-demo');
+    function connectDemoKeyboard() {
+      selectDemo.contentDocument?.addEventListener('keydown', returnToSlideNavigation, true);
+    }
+
+    function returnToSlideNavigation(event) {
+      if (event.key === 'Escape') {
+        // Let iX handle Escape before moving focus out of the iframe.
+        requestAnimationFrame(() => {
+          if (document.activeElement === selectDemo) next.focus();
+        });
+      }
+    }
+
+    selectDemo.addEventListener('load', connectDemoKeyboard);
+    connectDemoKeyboard();
+
+    document.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        move(event.key === 'ArrowRight' ? 1 : -1);
+      } else if (slides[current] === motivationSlide && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+        event.preventDefault();
+        moveMotivation(event.key === 'ArrowDown' ? 1 : -1);
+      }
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
