@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iX 6.0 · Web Components</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #121e24;
+      color: #f0f4f6;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    body { margin: 0; padding: 1rem; }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: .5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      padding: .5rem .75rem;
+      border: 1px solid #455861;
+      border-radius: .4rem;
+      color: #a4d5ff;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tags declared in @siemens/ix 6.0.0, dist/types/components.d.ts. -->
+  <ul aria-label="Web Components in iX 6.0">
+    <li><code>ix-action-card</code></li>
+    <li><code>ix-application</code></li>
+    <li><code>ix-application-header</code></li>
+    <li><code>ix-application-switch-modal</code></li>
+    <li><code>ix-avatar</code></li>
+    <li><code>ix-badge</code></li>
+    <li><code>ix-blind</code></li>
+    <li><code>ix-breadcrumb</code></li>
+    <li><code>ix-breadcrumb-item</code></li>
+    <li><code>ix-button</code></li>
+    <li><code>ix-card</code></li>
+    <li><code>ix-card-accordion</code></li>
+    <li><code>ix-card-content</code></li>
+    <li><code>ix-card-list</code></li>
+    <li><code>ix-card-title</code></li>
+    <li><code>ix-category-filter</code></li>
+    <li><code>ix-chat</code></li>
+    <li><code>ix-chat-ai-message</code></li>
+    <li><code>ix-chat-attachment</code></li>
+    <li><code>ix-chat-input</code></li>
+    <li><code>ix-chat-user-message</code></li>
+    <li><code>ix-checkbox</code></li>
+    <li><code>ix-checkbox-group</code></li>
+    <li><code>ix-chip</code></li>
+    <li><code>ix-col</code></li>
+    <li><code>ix-content</code></li>
+    <li><code>ix-content-header</code></li>
+    <li><code>ix-css-grid</code></li>
+    <li><code>ix-css-grid-item</code></li>
+    <li><code>ix-custom-field</code></li>
+    <li><code>ix-date-dropdown</code></li>
+    <li><code>ix-date-input</code></li>
+    <li><code>ix-date-picker</code></li>
+    <li><code>ix-date-time-card</code></li>
+    <li><code>ix-datetime-input</code></li>
+    <li><code>ix-datetime-picker</code></li>
+    <li><code>ix-divider</code></li>
+    <li><code>ix-dropdown</code></li>
+    <li><code>ix-dropdown-button</code></li>
+    <li><code>ix-dropdown-header</code></li>
+    <li><code>ix-dropdown-item</code></li>
+    <li><code>ix-dropdown-quick-actions</code></li>
+    <li><code>ix-empty-state</code></li>
+    <li><code>ix-event-list</code></li>
+    <li><code>ix-event-list-item</code></li>
+    <li><code>ix-expanding-search</code></li>
+    <li><code>ix-field-label</code></li>
+    <li><code>ix-field-wrapper</code></li>
+    <li><code>ix-filter-chip</code></li>
+    <li><code>ix-flip-tile</code></li>
+    <li><code>ix-flip-tile-content</code></li>
+    <li><code>ix-group</code></li>
+    <li><code>ix-group-context-menu</code></li>
+    <li><code>ix-group-item</code></li>
+    <li><code>ix-helper-text</code></li>
+    <li><code>ix-icon-button</code></li>
+    <li><code>ix-icon-toggle-button</code></li>
+    <li><code>ix-info-page</code></li>
+    <li><code>ix-input</code></li>
+    <li><code>ix-key-value</code></li>
+    <li><code>ix-key-value-list</code></li>
+    <li><code>ix-kpi</code></li>
+    <li><code>ix-layout-auto</code></li>
+    <li><code>ix-layout-grid</code></li>
+    <li><code>ix-link-button</code></li>
+    <li><code>ix-list</code></li>
+    <li><code>ix-list-item</code></li>
+    <li><code>ix-list-item-separator</code></li>
+    <li><code>ix-menu</code></li>
+    <li><code>ix-menu-about</code></li>
+    <li><code>ix-menu-about-item</code></li>
+    <li><code>ix-menu-about-news</code></li>
+    <li><code>ix-menu-avatar</code></li>
+    <li><code>ix-menu-avatar-item</code></li>
+    <li><code>ix-menu-category</code></li>
+    <li><code>ix-menu-expand-icon</code></li>
+    <li><code>ix-menu-item</code></li>
+    <li><code>ix-menu-settings</code></li>
+    <li><code>ix-menu-settings-item</code></li>
+    <li><code>ix-message-bar</code></li>
+    <li><code>ix-modal</code></li>
+    <li><code>ix-modal-content</code></li>
+    <li><code>ix-modal-footer</code></li>
+    <li><code>ix-modal-header</code></li>
+    <li><code>ix-modal-loading</code></li>
+    <li><code>ix-number-input</code></li>
+    <li><code>ix-pagination</code></li>
+    <li><code>ix-pane</code></li>
+    <li><code>ix-pane-layout</code></li>
+    <li><code>ix-pill</code></li>
+    <li><code>ix-popover</code></li>
+    <li><code>ix-popover-content</code></li>
+    <li><code>ix-popover-footer</code></li>
+    <li><code>ix-popover-header</code></li>
+    <li><code>ix-popover-image</code></li>
+    <li><code>ix-progress-indicator</code></li>
+    <li><code>ix-push-card</code></li>
+    <li><code>ix-radio</code></li>
+    <li><code>ix-radio-group</code></li>
+    <li><code>ix-range-field</code></li>
+    <li><code>ix-row</code></li>
+    <li><code>ix-select</code></li>
+    <li><code>ix-select-item</code></li>
+    <li><code>ix-slider</code></li>
+    <li><code>ix-spinner</code></li>
+    <li><code>ix-split-button</code></li>
+    <li><code>ix-tab-item</code></li>
+    <li><code>ix-tab-panel</code></li>
+    <li><code>ix-tab-set</code></li>
+    <li><code>ix-tabs</code></li>
+    <li><code>ix-textarea</code></li>
+    <li><code>ix-tile</code></li>
+    <li><code>ix-time-input</code></li>
+    <li><code>ix-time-picker</code></li>
+    <li><code>ix-toast</code></li>
+    <li><code>ix-toast-container</code></li>
+    <li><code>ix-toggle</code></li>
+    <li><code>ix-toggle-button</code></li>
+    <li><code>ix-tooltip</code></li>
+    <li><code>ix-tree</code></li>
+    <li><code>ix-tree-item</code></li>
+    <li><code>ix-typography</code></li>
+    <li><code>ix-upload</code></li>
+    <li><code>ix-workflow-step</code></li>
+    <li><code>ix-workflow-steps</code></li>
+  </ul>
+</body>
+</html>

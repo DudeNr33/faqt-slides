@@ -1,61 +1,64 @@
 <!doctype html>
-<html lang="de" data-ix-theme="community" data-ix-color-schema="dark">
+<html lang="de" data-ix-theme="classic" data-ix-color-schema="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Siemens iX Dropdown</title>
-  <link rel="stylesheet" href="../vendor/siemens-ix/dist/siemens-ix/siemens-ix.css">
+  <title>Themenauswahl</title>
   <style>
     body {
       margin: 0;
-      padding: clamp(1rem, 5vw, 1.5rem);
+      padding: .5rem 1rem;
       background: #121e24;
     }
 
     ix-select {
       display: block;
-      width: min(100%, 18rem);
+      width: min(100%, 29rem);
     }
 
-    .demo-hint, .keyboard-hint {
-      margin: 0 0 1rem;
+    .demo-hint {
+      margin: 0 0 .25rem;
       color: #afbec6;
       font: .875rem/1.4 system-ui, sans-serif;
     }
 
-    ix-button { margin-block: 1rem; }
   </style>
   <script type="module" src="../vendor/siemens-ix-icons/dist/ix-icons/ix-icons.esm.js"></script>
-  <script type="module" src="../vendor/siemens-ix/dist/siemens-ix/siemens-ix.esm.js"></script>
 </head>
 <body>
-  <p class="demo-hint"><strong>Live-Demo mit iX 6.0.</strong> Öffne <code>+N</code> und entferne „Verpackungsanlage“.</p>
-  <ix-select id="anlagen"
-    label="Anlagen auswählen"
+  <p class="demo-hint"><strong id="demo-label"></strong></p>
+  <ix-select id="themen"
+    label="Themen auswählen"
     mode="multiple"
     allow-clear
     i18n-placeholder="Suchen und auswählen"
-    i18n-select-list-header="Anlagen"
+    hide-list-header
     i18n-no-matches="Keine Treffer"
     i18n-remove-selected-item="Entfernen"
     aria-label-clear-icon-button="Auswahl löschen"
   >
-    <ix-select-item label="Abfüllanlage" value="filling"></ix-select-item>
-    <ix-select-item label="Förderband" value="conveyor"></ix-select-item>
-    <ix-select-item label="Mischanlage" value="mixing"></ix-select-item>
-    <ix-select-item label="Verpackungsanlage" value="packaging"></ix-select-item>
+    <ix-select-item label="Teststrategie" value="strategy"></ix-select-item>
+    <ix-select-item label="Web-Testing" value="web"></ix-select-item>
+    <ix-select-item label="Testdaten" value="data"></ix-select-item>
+    <ix-select-item label="Automatisierung" value="automation"></ix-select-item>
   </ix-select>
-  <ix-button id="reset-selection" variant="secondary">Auswahl zurücksetzen</ix-button>
-  <p class="keyboard-hint">Mit Esc zurück zur Foliennavigation.</p>
-  <script>
-    const select = document.querySelector('#anlagen');
-
-    function resetSelection() {
-      select.value = ['filling', 'conveyor', 'packaging'];
-    }
-
-    customElements.whenDefined('ix-select').then(resetSelection);
-    document.querySelector('#reset-selection').addEventListener('click', resetSelection);
+  <script type="module">
+    const isLegacy = new URLSearchParams(location.search).get('ix') === '4';
+    const version = isLegacy ? '4.0.0' : '5.1.0';
+    const assets = `../vendor/siemens-ix-${version}/dist/siemens-ix`;
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = `${assets}/siemens-ix.css`;
+    document.head.append(stylesheet);
+    document.querySelector('#demo-label').textContent = isLegacy ? 'Variante A' : 'Variante B';
+    await import(`${assets}/siemens-ix.esm.js`);
+    await customElements.whenDefined('ix-select');
+    const select = document.querySelector('#themen');
+    await select.componentOnReady();
+    const options = select.shadowRoot.querySelector('ix-dropdown');
+    // The default menu height uses half the iframe viewport, leaving room for only one or two options.
+    options.style.maxHeight = '11rem';
+    options.suppressTriggerVisibilityCheck = true;
   </script>
 </body>
 </html>

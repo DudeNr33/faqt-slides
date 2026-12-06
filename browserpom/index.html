@@ -102,52 +102,24 @@
       align-items: center;
     }
 
-    .ui-components-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: clamp(1rem, 3vw, 3rem);
-      align-items: center;
-    }
-
-    .ix-select-notes {
-      display: grid;
-      gap: 1rem;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .ix-select-notes ul {
-      display: grid;
-      gap: .75rem;
-      margin: 0;
-      padding-inline-start: 1.25rem;
-    }
-
-    .ix-select-notes a { color: var(--accent); }
-
-    .ix-select-notes .robot-test {
-      margin: 0;
-      white-space: pre-wrap;
-    }
-
-    .ix-select-code {
+    .dropdown-demo-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      min-width: 0;
+      grid-template-rows: 18rem;
+      gap: .75rem;
     }
 
-    .ix-select-code h3 { margin: 0 0 .5rem; }
-    .ix-select-code .robot-test {
-      padding: clamp(.75rem, 1.25vw, 1rem);
-      font-size: clamp(.75rem, 1.15vw, 1rem);
+    @media (max-width: 850px) {
+      .dropdown-demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(2, 18rem);
+      }
     }
-    .ix-select-code a { color: var(--accent); }
 
-    .ix-select-demo {
+    .ix-select-demo:not([hidden]) {
       display: block;
       width: 100%;
-      height: 22rem;
+      height: 100%;
       border: 1px solid #455861;
       border-radius: .75rem;
       background: #121e24;
@@ -161,15 +133,134 @@
     .ix-overview iframe {
       display: block;
       width: 100%;
-      height: 74dvh;
+      height: 65dvh;
       border: 1px solid #455861;
       border-radius: .75rem;
       background: #121e24;
     }
 
-    .ix-overview a {
-      justify-self: start;
+    .ix-overview p { margin: 0; }
+
+    :is(.ix-overview, .component-patterns, .browserpom-sources) a {
       color: var(--accent);
+    }
+
+    .composition-grid, .component-tools, .browserpom-keyword-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(.75rem, 3vw, 2.5rem);
+    }
+
+    .composition-column, .component-tools li {
+      padding: clamp(.75rem, 2vw, 1.5rem);
+      border: 1px solid #455861;
+      border-radius: .75rem;
+      background: #121e24;
+    }
+
+    .composition-column h3 { margin: 0 0 1rem; }
+
+    .composition-column ul, .component-tools {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .component-tools li, .composition-node {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .25rem .75rem;
+    }
+
+    .composition-tree ul {
+      padding-inline-start: 1.4rem;
+      margin-inline-start: .45rem;
+    }
+
+    .composition-tree ul > li {
+      position: relative;
+    }
+
+    .composition-tree ul > li::before, .composition-tree ul > li::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -1.4rem;
+      border-color: #667d86;
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .composition-tree ul > li::before {
+      inset-block: 0;
+      border-inline-start-width: 1px;
+    }
+
+    .composition-tree ul > li:last-child::before { inset-block-end: auto; height: 1rem; }
+
+    .composition-tree ul > li::after {
+      inset-block-start: 1rem;
+      width: 1.15rem;
+      border-block-start-width: 1px;
+    }
+
+    .composition-node { min-height: 1.75rem; padding-block: .3rem; }
+    .composition-node code { color: var(--accent); }
+    .composition-root { font-weight: 700; }
+    .composition-root code { color: inherit; }
+    .composition-role { color: var(--muted); font-size: .85em; }
+    .composition-app :is(code, .composition-role) { color: #ffd08a; }
+
+    .composition-origin {
+      margin: .45rem 0 0 .45rem;
+      color: var(--accent);
+      font-size: .85em;
+    }
+
+    .component-patterns { display: grid; gap: 1.4rem; }
+    .component-patterns h3 { margin: 0 0 .65rem; }
+    .pattern-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 2rem;
+      margin: 0;
+      padding-inline-start: 1.25rem;
+    }
+
+    .pattern-source { margin: .55rem 0 0; color: var(--muted); }
+    .pattern-gap { margin: 0; font-size: clamp(1rem, 2vw, 1.5rem); }
+    .browserpom-panel h3 { margin: 0 0 1rem; }
+
+    .browserpom-model-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(.75rem, 3vw, 2.5rem);
+    }
+
+    .browserpom-roles dl { margin: 0; }
+    .browserpom-roles dt { color: var(--accent); font-weight: 700; }
+    .browserpom-roles dd { margin: .25rem 0 0; }
+    .browserpom-roles dd + dt { margin-top: 1rem; }
+
+    @media (max-width: 760px) {
+      .browserpom-model-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .browserpom-tree .composition-node { justify-content: flex-start; }
+    .browserpom-tree .composition-node > :first-child { color: var(--accent); }
+    .browserpom-tree .composition-root { margin-bottom: .25rem; }
+
+    .robot-test.browserpom-test { margin-top: .75rem; padding: 1rem; line-height: 1.35; }
+    .browserpom-intro { margin: 0; }
+    .browserpom-keyword-grid { margin-top: 1rem; }
+    .browserpom-keyword-grid h4 { margin: 0; }
+    .browserpom-keyword-grid .robot-test { font-size: clamp(.75rem, 1.05vw, 1rem); }
+    .browserpom-keyword-call { margin-bottom: .9rem; }
+    .browserpom-keyword-call h4 { margin: 0; }
+
+    .browserpom-sources { margin: 1.15rem 0 0; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .composition-grid, .component-tools, .browserpom-keyword-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     .robot-test, .login-preview {
@@ -183,6 +274,16 @@
       padding: clamp(.875rem, 2vw, 1.75rem);
       overflow-x: auto;
       font: clamp(.75rem, 1.15vw, 1.125rem)/1.65 "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    .robot-section, .robot-setting { color: #d6b8ff; }
+    .robot-name, .robot-keyword { color: #a4d5ff; }
+    .robot-variable { color: #ffd08a; }
+    .robot-value { color: #a8dfb0; }
+    .robot-comment { color: #a2b3bb; }
+
+    .robot-test mark :where(.robot-setting, .robot-name, .robot-keyword, .robot-value) {
+      color: inherit;
     }
 
     .robot-test .current-step {
@@ -258,9 +359,7 @@
     }
 
     @media (max-width: 760px) {
-      .login-example-grid,
-      .ui-components-grid,
-      .ix-select-code { grid-template-columns: minmax(0, 1fr); }
+      .login-example-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     :is(.login-example, .suite-example) .robot-test {
@@ -373,24 +472,15 @@
       to { opacity: 1; visibility: visible; }
     }
 
-    .suite-refactored { --locator-arrival: 1850ms; }
-
-    .locator-in-flight {
-      position: absolute;
-      z-index: 1;
-      pointer-events: none;
-      border-radius: .2rem;
-      background: #24434a;
-      color: var(--accent);
-    }
-
     @media (prefers-reduced-motion: no-preference) {
+      .suite-refactored:not([hidden]) { --locator-update-delay: 1.2s; }
+
       .suite-refactored:not([hidden]) .suite-variables {
-        animation: reveal-variables 1.25s .65s ease-out both;
+        animation: reveal-variables .25s ease-out both;
       }
 
       .suite-refactored:not([hidden]) mark {
-        animation: reveal-references 1.2s var(--locator-arrival) ease-out forwards;
+        animation: reveal-references 1.2s var(--locator-update-delay) ease-out forwards;
       }
 
       .suite-refactored mark {
@@ -402,11 +492,11 @@
       }
 
       .suite-refactored:not([hidden]) .literal-locator {
-        animation: hide-literal-locator var(--locator-arrival) step-end both;
+        animation: hide-literal-locator var(--locator-update-delay) step-end both;
       }
 
-      .suite-refactored:not([hidden]) :is(.locator-reference, .locator-destination) {
-        animation: show-locator-reference var(--locator-arrival) step-end both;
+      .suite-refactored:not([hidden]) .locator-reference {
+        animation: show-locator-reference var(--locator-update-delay) step-end both;
       }
     }
 
@@ -499,16 +589,16 @@
       <h2 id="why-page-objects">Warum überhaupt Page Object Model?</h2>
       <section class="motivation-step login-example" aria-label="Ein Login-Test mit direkten Locators">
         <div class="login-example-grid">
-          <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Test"><code>*** Settings ***
-Library    Browser
+          <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Test"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>       Browser
+<span data-login-step><span class="robot-setting">Test Setup</span>    <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span></span>
 
-*** Test Cases ***
-Mia kann sich anmelden
-<span data-login-step>    New Page     https://example.test/login</span>
-<span data-login-step>    Fill Text    <mark>id=username</mark>    mia</span>
-<span data-login-step>    Fill Secret  <mark>id=password</mark>    %LOGIN_PASSWORD</span>
-<span data-login-step>    Click        <mark>id=submit</mark></span>
-<span data-login-step>    Get Text     id=welcome    ==    Willkommen, mia!</span></code></pre>
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Mia kann sich anmelden</span>
+<span data-login-step>    <span class="robot-keyword">Fill Text</span>    <mark><span class="robot-value">id=username</span></mark>    mia</span>
+<span data-login-step>    <span class="robot-keyword">Fill Secret</span>  <mark><span class="robot-value">id=password</span></mark>    <span class="robot-variable">%LOGIN_PASSWORD</span></span>
+<span data-login-step>    <span class="robot-keyword">Click</span>        <mark><span class="robot-value">id=submit</span></mark></span>
+<span data-login-step>    <span class="robot-keyword">Get Text</span>     <span class="robot-value">id=welcome</span>    ==    Willkommen, mia!</span></code></pre>
 
           <div class="login-preview" aria-label="Vorschau des Login-Ablaufs">
             <div id="login-form-preview">
@@ -529,57 +619,57 @@ Mia kann sich anmelden
         <div class="login-example-grid">
           <div>
             <div class="suite-duplicated">
-              <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Tests"><code>*** Settings ***
-Library       Browser
-Test Setup    New Page    https://example.test/login
+              <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Tests"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>       Browser
+<span class="robot-setting">Test Setup</span>    <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span>
 
-*** Test Cases ***
-Mia kann sich anmelden
-    Fill Text      <mark>id=username</mark>    mia
-    Fill Secret    <mark>id=password</mark>    %LOGIN_PASSWORD
-    Click          <mark>id=submit</mark>
-    # ...
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Mia kann sich anmelden</span>
+    <span class="robot-keyword">Fill Text</span>      <mark><span class="robot-value">id=username</span></mark>    mia
+    <span class="robot-keyword">Fill Secret</span>    <mark><span class="robot-value">id=password</span></mark>    <span class="robot-variable">%LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <mark><span class="robot-value">id=submit</span></mark>
+    <span class="robot-comment"># ...</span>
 
-Mia kann ihr Profil öffnen
-    Fill Text      <mark>id=username</mark>    mia
-    Fill Secret    <mark>id=password</mark>    %LOGIN_PASSWORD
-    Click          <mark>id=submit</mark>
-    # ...
+<span class="robot-name">Mia kann ihr Profil öffnen</span>
+    <span class="robot-keyword">Fill Text</span>      <mark><span class="robot-value">id=username</span></mark>    mia
+    <span class="robot-keyword">Fill Secret</span>    <mark><span class="robot-value">id=password</span></mark>    <span class="robot-variable">%LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <mark><span class="robot-value">id=submit</span></mark>
+    <span class="robot-comment"># ...</span>
 
-Noah kann seine Bestellungen sehen
-    Fill Text      <mark>id=username</mark>    noah
-    Fill Secret    <mark>id=password</mark>    %NOAH_LOGIN_PASSWORD
-    Click          <mark>id=submit</mark>
-    # ...</code></pre>
+<span class="robot-name">Noah kann seine Einreichungen sehen</span>
+    <span class="robot-keyword">Fill Text</span>      <mark><span class="robot-value">id=username</span></mark>    noah
+    <span class="robot-keyword">Fill Secret</span>    <mark><span class="robot-value">id=password</span></mark>    <span class="robot-variable">%NOAH_LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <mark><span class="robot-value">id=submit</span></mark>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
             <div class="suite-refactored" hidden>
-              <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Tests"><code>*** Settings ***
-Library       Browser
-Test Setup    New Page    https://example.test/login
+              <pre class="robot-test" tabindex="0" aria-label="Robot-Framework-Tests"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>       Browser
+<span class="robot-setting">Test Setup</span>    <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span>
 
-<span class="suite-variables">*** Variables ***
-${USERNAME_INPUT}     <span class="locator-destination">id=username</span>
-${PASSWORD_INPUT}     <span class="locator-destination">id=password</span>
-${SUBMIT_BUTTON}      <span class="locator-destination">id=submit</span></span>
+<span class="suite-variables"><span class="robot-section">*** Variables ***</span>
+<span class="robot-variable">${USERNAME_INPUT}</span>     <span class="robot-value">id=username</span>
+<span class="robot-variable">${PASSWORD_INPUT}</span>     <span class="robot-value">id=password</span>
+<span class="robot-variable">${SUBMIT_BUTTON}</span>      <span class="robot-value">id=submit</span></span>
 
-*** Test Cases ***
-Mia kann sich anmelden
-    Fill Text      <mark><span class="literal-locator">id=username</span><span class="locator-reference">${USERNAME_INPUT}</span></mark>    mia
-    Fill Secret    <mark><span class="literal-locator">id=password</span><span class="locator-reference">${PASSWORD_INPUT}</span></mark>    %LOGIN_PASSWORD
-    Click          <mark><span class="literal-locator">id=submit</span><span class="locator-reference">${SUBMIT_BUTTON}</span></mark>
-    # ...
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Mia kann sich anmelden</span>
+    <span class="robot-keyword">Fill Text</span>      <mark><span class="literal-locator"><span class="robot-value">id=username</span></span><span class="locator-reference"><span class="robot-variable">${USERNAME_INPUT}</span></span></mark>    mia
+    <span class="robot-keyword">Fill Secret</span>    <mark><span class="literal-locator"><span class="robot-value">id=password</span></span><span class="locator-reference"><span class="robot-variable">${PASSWORD_INPUT}</span></span></mark>    <span class="robot-variable">%LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <mark><span class="literal-locator"><span class="robot-value">id=submit</span></span><span class="locator-reference"><span class="robot-variable">${SUBMIT_BUTTON}</span></span></mark>
+    <span class="robot-comment"># ...</span>
 
-Mia kann ihr Profil öffnen
-    Fill Text      <mark><span class="literal-locator">id=username</span><span class="locator-reference">${USERNAME_INPUT}</span></mark>    mia
-    Fill Secret    <mark><span class="literal-locator">id=password</span><span class="locator-reference">${PASSWORD_INPUT}</span></mark>    %LOGIN_PASSWORD
-    Click          <mark><span class="literal-locator">id=submit</span><span class="locator-reference">${SUBMIT_BUTTON}</span></mark>
-    # ...
+<span class="robot-name">Mia kann ihr Profil öffnen</span>
+    <span class="robot-keyword">Fill Text</span>      <mark><span class="literal-locator"><span class="robot-value">id=username</span></span><span class="locator-reference"><span class="robot-variable">${USERNAME_INPUT}</span></span></mark>    mia
+    <span class="robot-keyword">Fill Secret</span>    <mark><span class="literal-locator"><span class="robot-value">id=password</span></span><span class="locator-reference"><span class="robot-variable">${PASSWORD_INPUT}</span></span></mark>    <span class="robot-variable">%LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <mark><span class="literal-locator"><span class="robot-value">id=submit</span></span><span class="locator-reference"><span class="robot-variable">${SUBMIT_BUTTON}</span></span></mark>
+    <span class="robot-comment"># ...</span>
 
-Noah kann seine Bestellungen sehen
-    Fill Text      <mark><span class="literal-locator">id=username</span><span class="locator-reference">${USERNAME_INPUT}</span></mark>    noah
-    Fill Secret    <mark><span class="literal-locator">id=password</span><span class="locator-reference">${PASSWORD_INPUT}</span></mark>    %NOAH_LOGIN_PASSWORD
-    Click          <mark><span class="literal-locator">id=submit</span><span class="locator-reference">${SUBMIT_BUTTON}</span></mark>
-    # ...</code></pre>
+<span class="robot-name">Noah kann seine Einreichungen sehen</span>
+    <span class="robot-keyword">Fill Text</span>      <mark><span class="literal-locator"><span class="robot-value">id=username</span></span><span class="locator-reference"><span class="robot-variable">${USERNAME_INPUT}</span></span></mark>    noah
+    <span class="robot-keyword">Fill Secret</span>    <mark><span class="literal-locator"><span class="robot-value">id=password</span></span><span class="locator-reference"><span class="robot-variable">${PASSWORD_INPUT}</span></span></mark>    <span class="robot-variable">%NOAH_LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <mark><span class="literal-locator"><span class="robot-value">id=submit</span></span><span class="locator-reference"><span class="robot-variable">${SUBMIT_BUTTON}</span></span></mark>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
           </div>
           <div class="login-preview" role="group" aria-label="Statische Vorschau des Login-Formulars">
@@ -601,38 +691,38 @@ Noah kann seine Bestellungen sehen
           <div class="resource-files">
             <div class="resource-definition">
               <h3 id="login-locators-file"><code>LoginLocators.resource</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="login-locators-file"><code>*** Variables ***
-${USERNAME_INPUT}    id=username
-${PASSWORD_INPUT}    id=password
-${SUBMIT_BUTTON}     id=submit</code></pre>
+              <pre class="robot-test" tabindex="0" aria-labelledby="login-locators-file"><code><span class="robot-section">*** Variables ***</span>
+<span class="robot-variable">${USERNAME_INPUT}</span>    <span class="robot-value">id=username</span>
+<span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-value">id=password</span>
+<span class="robot-variable">${SUBMIT_BUTTON}</span>     <span class="robot-value">id=submit</span></code></pre>
             </div>
             <div>
               <h3 id="profile-suite-file"><code>Profil.robot</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="profile-suite-file"><code>*** Settings ***
-Library     Browser
-<mark>Resource    LoginLocators.resource</mark>
-Test Setup  New Page    https://example.test/login
+              <pre class="robot-test" tabindex="0" aria-labelledby="profile-suite-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>     Browser
+<mark><span class="robot-setting">Resource</span>    LoginLocators.resource</mark>
+<span class="robot-setting">Test Setup</span>  <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span>
 
-*** Test Cases ***
-Mia kann ihr Profil öffnen
-    Fill Text      ${USERNAME_INPUT}    mia
-    Fill Secret    ${PASSWORD_INPUT}    %LOGIN_PASSWORD
-    Click          ${SUBMIT_BUTTON}
-    # ...</code></pre>
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Mia kann ihr Profil öffnen</span>
+    <span class="robot-keyword">Fill Text</span>      <span class="robot-variable">${USERNAME_INPUT}</span>    mia
+    <span class="robot-keyword">Fill Secret</span>    <span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-variable">%LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <span class="robot-variable">${SUBMIT_BUTTON}</span>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
             <div>
-              <h3 id="orders-suite-file"><code>Bestellungen.robot</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="orders-suite-file"><code>*** Settings ***
-Library     Browser
-<mark>Resource    LoginLocators.resource</mark>
-Test Setup  New Page    https://example.test/login
+              <h3 id="talks-suite-file"><code>Talks.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="talks-suite-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>     Browser
+<mark><span class="robot-setting">Resource</span>    LoginLocators.resource</mark>
+<span class="robot-setting">Test Setup</span>  <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span>
 
-*** Test Cases ***
-Noah kann seine Bestellungen sehen
-    Fill Text      ${USERNAME_INPUT}    noah
-    Fill Secret    ${PASSWORD_INPUT}    %NOAH_LOGIN_PASSWORD
-    Click          ${SUBMIT_BUTTON}
-    # ...</code></pre>
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Noah kann seine Einreichungen sehen</span>
+    <span class="robot-keyword">Fill Text</span>      <span class="robot-variable">${USERNAME_INPUT}</span>    noah
+    <span class="robot-keyword">Fill Secret</span>    <span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-variable">%NOAH_LOGIN_PASSWORD</span>
+    <span class="robot-keyword">Click</span>          <span class="robot-variable">${SUBMIT_BUTTON}</span>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
           </div>
           <div class="login-preview" role="group" aria-label="Statische Vorschau des Login-Formulars">
@@ -654,31 +744,31 @@ Noah kann seine Bestellungen sehen
           <div class="resource-files">
             <div>
               <h3 id="old-profile-suite-file"><code>Profil.robot</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="old-profile-suite-file"><code>*** Settings ***
-Library     Browser
-<mark>Resource    LoginLocators.resource</mark>
-Test Setup  New Page    https://example.test/login
+              <pre class="robot-test" tabindex="0" aria-labelledby="old-profile-suite-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>     Browser
+<mark><span class="robot-setting">Resource</span>    LoginLocators.resource</mark>
+<span class="robot-setting">Test Setup</span>  <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span>
 
-*** Test Cases ***
-Mia kann ihr Profil öffnen
-    Fill Text      ${USERNAME_INPUT}    mia
-<span class="outdated-step">    Fill Secret    ${PASSWORD_INPUT}    %LOGIN_PASSWORD</span>
-    Click          ${SUBMIT_BUTTON}
-    # ...</code></pre>
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Mia kann ihr Profil öffnen</span>
+    <span class="robot-keyword">Fill Text</span>      <span class="robot-variable">${USERNAME_INPUT}</span>    mia
+<span class="outdated-step">    <span class="robot-keyword">Fill Secret</span>    <span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-variable">%LOGIN_PASSWORD</span></span>
+    <span class="robot-keyword">Click</span>          <span class="robot-variable">${SUBMIT_BUTTON}</span>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
             <div>
-              <h3 id="old-orders-suite-file"><code>Bestellungen.robot</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="old-orders-suite-file"><code>*** Settings ***
-Library     Browser
-<mark>Resource    LoginLocators.resource</mark>
-Test Setup  New Page    https://example.test/login
+              <h3 id="old-talks-suite-file"><code>Talks.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="old-talks-suite-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>     Browser
+<mark><span class="robot-setting">Resource</span>    LoginLocators.resource</mark>
+<span class="robot-setting">Test Setup</span>  <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/login</span>
 
-*** Test Cases ***
-Noah kann seine Bestellungen sehen
-    Fill Text      ${USERNAME_INPUT}    noah
-<span class="outdated-step">    Fill Secret    ${PASSWORD_INPUT}    %NOAH_LOGIN_PASSWORD</span>
-    Click          ${SUBMIT_BUTTON}
-    # ...</code></pre>
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Noah kann seine Einreichungen sehen</span>
+    <span class="robot-keyword">Fill Text</span>      <span class="robot-variable">${USERNAME_INPUT}</span>    noah
+<span class="outdated-step">    <span class="robot-keyword">Fill Secret</span>    <span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-variable">%NOAH_LOGIN_PASSWORD</span></span>
+    <span class="robot-keyword">Click</span>          <span class="robot-variable">${SUBMIT_BUTTON}</span>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
             <p class="login-flow-warning">Beide Tests scheitern bei <code>Fill Secret</code>. Vor der Passwortabfrage fehlt der Druck auf Enter.</p>
           </div>
@@ -715,38 +805,38 @@ Noah kann seine Bestellungen sehen
           <div class="resource-files">
             <div class="resource-definition">
               <h3 id="login-page-file"><code>LoginPage.resource</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="login-page-file"><code>*** Settings ***
-Library    Browser
-*** Variables ***
-${USERNAME_INPUT}    id=username
-${PASSWORD_INPUT}    id=password
-${SUBMIT_BUTTON}     id=submit
-*** Keywords ***
-<mark>Login User</mark>
-    [Arguments]    ${username}    ${password_ref}
-    New Page       https://example.test/login
-    Fill Text      ${USERNAME_INPUT}    ${username}
-    <mark>Press Keys     ${USERNAME_INPUT}    Enter</mark>
-    Fill Secret    ${PASSWORD_INPUT}    ${password_ref}
-    Click          ${SUBMIT_BUTTON}</code></pre>
+              <pre class="robot-test" tabindex="0" aria-labelledby="login-page-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>    Browser
+<span class="robot-section">*** Variables ***</span>
+<span class="robot-variable">${USERNAME_INPUT}</span>    <span class="robot-value">id=username</span>
+<span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-value">id=password</span>
+<span class="robot-variable">${SUBMIT_BUTTON}</span>     <span class="robot-value">id=submit</span>
+<span class="robot-section">*** Keywords ***</span>
+<mark><span class="robot-name">Login User</span></mark>
+    <span class="robot-setting">[Arguments]</span>    <span class="robot-variable">${username}</span>    <span class="robot-variable">${password_ref}</span>
+    <span class="robot-keyword">New Page</span>       <span class="robot-value">https://example.test/login</span>
+    <span class="robot-keyword">Fill Text</span>      <span class="robot-variable">${USERNAME_INPUT}</span>    <span class="robot-variable">${username}</span>
+    <mark><span class="robot-keyword">Press Keys</span>     <span class="robot-variable">${USERNAME_INPUT}</span>    Enter</mark>
+    <span class="robot-keyword">Fill Secret</span>    <span class="robot-variable">${PASSWORD_INPUT}</span>    <span class="robot-variable">${password_ref}</span>
+    <span class="robot-keyword">Click</span>          <span class="robot-variable">${SUBMIT_BUTTON}</span></code></pre>
             </div>
             <div>
               <h3 id="page-profile-suite-file"><code>Profil.robot</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="page-profile-suite-file"><code>*** Settings ***
-Resource    LoginPage.resource
-*** Test Cases ***
-Mia kann ihr Profil öffnen
-    <mark>Login User    mia    %LOGIN_PASSWORD</mark>
-    # ...</code></pre>
+              <pre class="robot-test" tabindex="0" aria-labelledby="page-profile-suite-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Resource</span>    LoginPage.resource
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Mia kann ihr Profil öffnen</span>
+    <mark><span class="robot-keyword">Login User</span>    mia    <span class="robot-variable">%LOGIN_PASSWORD</span></mark>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
             <div>
-              <h3 id="page-orders-suite-file"><code>Bestellungen.robot</code></h3>
-              <pre class="robot-test" tabindex="0" aria-labelledby="page-orders-suite-file"><code>*** Settings ***
-Resource    LoginPage.resource
-*** Test Cases ***
-Noah kann seine Bestellungen sehen
-    <mark>Login User    noah    %NOAH_LOGIN_PASSWORD</mark>
-    # ...</code></pre>
+              <h3 id="page-talks-suite-file"><code>Talks.robot</code></h3>
+              <pre class="robot-test" tabindex="0" aria-labelledby="page-talks-suite-file"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Resource</span>    LoginPage.resource
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Noah kann seine Einreichungen sehen</span>
+    <mark><span class="robot-keyword">Login User</span>    noah    <span class="robot-variable">%NOAH_LOGIN_PASSWORD</span></mark>
+    <span class="robot-comment"># ...</span></code></pre>
             </div>
           </div>
           <div class="login-preview" role="group" aria-label="Login-Formular nach dem Druck auf Enter">
@@ -764,75 +854,182 @@ Noah kann seine Bestellungen sehen
         </div>
       </section>
     </section>
-    <section class="slide" aria-labelledby="ui-components" hidden>
-      <h2 id="ui-components">Wie lassen sich UI-Komponenten wiederverwenden?</h2>
-      <div class="ui-components-grid">
-        <div class="ix-select-notes">
-          <ul>
-            <li><strong>Neuer Locator in iX 2.0.</strong> Aus <code>.chevron-down-container</code> wurde <code>ix-icon-button[data-select-dropdown]</code> im Shadow DOM. <a href="https://unpkg.com/@siemens/ix@1.6.3/dist/collection/components/select/select.js" target="_blank" rel="noopener">iX 1.6</a> → <a href="https://unpkg.com/@siemens/ix@2.0.0/dist/collection/components/select/select.js" target="_blank" rel="noopener">iX 2.0</a></li>
-            <li><strong>Zusätzlicher Klick seit iX 5.1.</strong> Passt eine ausgewählte Anlage nicht mehr ins Feld, öffnet man erst <code>+N</code> und klickt dann auf das × der Anlage. <a href="https://unpkg.com/@siemens/ix@5.1.0/dist/collection/components/select/select.js" target="_blank" rel="noopener">iX 5.1</a></li>
-          </ul>
-          <pre class="robot-test" aria-label="Robot-Framework-Keyword"><code><mark>Anlage aus Auswahl entfernen</mark>    Verpackungsanlage</code></pre>
-          <p class="todo">Alle Seiten verwenden dasselbe Keyword. Locators und Klickfolge pflegen wir einmal in der Komponentenimplementierung.</p>
-        </div>
-        <iframe class="ix-select-demo" src="./demos/ix-select.html" title="Siemens iX 6.0 Mehrfachauswahl mit Überlaufmenü"></iframe>
-      </div>
-    </section>
-    <section class="slide" aria-labelledby="ix-select-implementation" hidden>
-      <h2 id="ix-select-implementation"><code>IXSelect</code> kapselt die Klickfolge</h2>
-      <div class="ix-select-code">
-        <div>
-          <h3 id="ix-select-old">iX 5.0 · direkt auf × klicken</h3>
-          <pre class="robot-test" tabindex="0" aria-labelledby="ix-select-old"><code>from json import dumps
-
-from BrowserPOM.uiobject import UIObject
-
-class IXSelect(UIObject):
-    def _remove_button(self, area, label):
-        name = dumps(
-            f"Entfernen {label}", ensure_ascii=False
-        )
-        button = UIObject(
-            f"css={area} button[aria-label={name}]",
-            parent=self,
-        )
-        return str(button)
-
-    def remove_selection(self, label):
-        button = self._remove_button(".chips", label)
-        self.browser.click(button)</code></pre>
-        </div>
-        <div>
-          <h3 id="ix-select-new">iX 6.0 · bei Bedarf zuerst +N öffnen</h3>
-          <pre class="robot-test" tabindex="0" aria-labelledby="ix-select-new"><code># In derselben Klasse ändert sich diese Methode.
-def remove_selection(self, label):
-    button = self._remove_button(".chips", label)
-    visible = f"{button}:visible"
-    <mark>if not self.browser.get_element_count(visible):</mark>
-        overflow = UIObject(
-            "css=.chip-overflow", parent=self
-        )
-        self.browser.click(str(overflow))
-        area = ".overflow-dropdown"
-        button = self._remove_button(area, label)
-
-    self.browser.click(button)</code></pre>
-          <p>Auf jeder Seite bleibt der Aufruf gleich.</p>
-          <pre class="robot-test" tabindex="0" aria-label="Aufruf auf der Seite"><code>page.anlagen.remove_selection("Verpackungsanlage")</code></pre>
-          <p>Gekürztes Beispiel mit dem Schaltflächennamen der Live-Demo. <a href="https://github.com/DudeNr33/robotframework-browserpom/blob/master/demo/Tile.py" target="_blank" rel="noopener">BrowserPOM-Democode</a></p>
-        </div>
+    <section class="slide" aria-labelledby="dropdown-demo" hidden>
+      <h2 id="dropdown-demo">Was ist mit einzelnen UI-Komponenten?</h2>
+      <div class="dropdown-demo-grid">
+        <iframe class="ix-select-demo" src="./demos/ix-select.html?ix=4&amp;layout=side-by-side" title="Themenauswahl · Variante A"></iframe>
+        <iframe id="ix-select-new-demo" class="ix-select-demo" hidden src="./demos/ix-select.html?ix=5&amp;layout=side-by-side" title="Themenauswahl · Variante B"></iframe>
       </div>
     </section>
     <section class="slide" aria-labelledby="ix-overview" hidden>
-      <h2 id="ix-overview">Siemens iX Komponenten</h2>
+      <h2 id="ix-overview">Siemens Industrial Experience (iX)</h2>
       <div class="ix-overview">
-        <iframe src="https://ix.siemens.io/docs/components/overview" title="Komponentenübersicht von Siemens iX" loading="lazy"></iframe>
-        <a href="https://ix.siemens.io/docs/components/overview" target="_blank" rel="noopener">Komponentenübersicht in neuem Tab öffnen</a>
+        <iframe src="./demos/ix-components.html" title="Komponentenübersicht für Siemens iX 6.0" loading="lazy"></iframe>
+        <p><a href="https://www.npmjs.com/package/@siemens/ix/v/6.0.0" target="_blank" rel="noopener"><strong>125</strong> Web Components in iX 6.0</a> · <a href="https://ix.siemens.io/docs/components/overview" target="_blank" rel="noopener">Offizielle Komponentenübersicht</a> · <a href="https://github.com/siemens/ix" target="_blank" rel="noopener">Open Source</a></p>
+      </div>
+    </section>
+    <section class="slide" aria-labelledby="page-composition" hidden>
+      <h2 id="page-composition">UI Objects für alle Teams</h2>
+      <div class="page-composition">
+        <div class="composition-grid">
+          <div class="composition-column">
+            <h3>Frontend</h3>
+            <ul class="composition-tree" aria-label="Frontend der Talk-Einreichung">
+              <li><div class="composition-node composition-root"><span>Call for Talks · FAQT User Group</span><span class="composition-role">Seite</span></div>
+                <ul>
+                  <li><div class="composition-node composition-app"><span>Einreichungsformular <code>&lt;form&gt;</code></span><span class="composition-role">App-Komponente</span></div>
+                    <p class="composition-origin">Externe Elemente · Siemens iX</p>
+                    <ul aria-label="Externe Elemente aus Siemens iX">
+                      <li><div class="composition-node"><span>Talk-Titel</span><code>&lt;ix-input&gt;</code></div></li>
+                      <li><div class="composition-node"><span>Kurzbeschreibung</span><code>&lt;ix-textarea&gt;</code></div></li>
+                      <li><div class="composition-node"><span>Themen</span><code>&lt;ix-select&gt;</code></div></li>
+                      <li><div class="composition-node"><span>Einreichen</span><code>&lt;ix-button&gt;</code></div></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div id="composition-test" class="composition-column" hidden>
+            <h3>Testautomatisierung</h3>
+            <ul class="composition-tree" aria-label="Page Object und UI Objects der Talk-Einreichung">
+              <li><div class="composition-node composition-root"><code>TalkEinreichenPage</code><span class="composition-role">Page Object</span></div>
+                <ul>
+                  <li><div class="composition-node composition-app"><code>Einreichungsformular</code><span class="composition-role">App-eigenes UI Object</span></div>
+                    <p class="composition-origin">UI Objects aus gemeinsamer Bibliothek</p>
+                    <ul aria-label="UI Objects aus gemeinsamer Bibliothek">
+                      <li><div class="composition-node"><span>titel</span><code>IXInput</code></div></li>
+                      <li><div class="composition-node"><span>kurzbeschreibung</span><code>IXTextarea</code></div></li>
+                      <li><div class="composition-node"><span>themen</span><code>IXSelect</code></div></li>
+                      <li><div class="composition-node"><span>einreichen</span><code>IXButton</code></div></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" aria-labelledby="component-tools" hidden>
+      <h2 id="component-tools">Ein Pattern, viele Namen</h2>
+      <div class="component-patterns">
+        <div>
+          <ul class="pattern-names">
+            <li>Page Component Objects (PCO)</li>
+            <li>Component Object Model (COM)</li>
+            <li>Panel Objects</li>
+            <li>Page Fragments</li>
+            <li>Widget Objects</li>
+          </ul>
+          <p class="pattern-source"><a href="https://martinfowler.com/bliki/PageObject.html" target="_blank" rel="noopener">Martin Fowler über Page Objects</a></p>
+        </div>
+        <div>
+          <h3>Beispiele aus anderen Frameworks</h3>
+          <ul class="component-tools">
+            <li><strong>Java + Selenium</strong><a href="https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/" target="_blank" rel="noopener">Page Component Objects</a></li>
+            <li><strong>Playwright</strong><a href="https://pom.shmakov.tools/guides/fragments/" target="_blank" rel="noopener">POM · Page Fragments</a></li>
+          </ul>
+        </div>
+        <p class="pattern-gap">Für <strong>Robot Framework mit der Browser Library</strong> gab es damals keine vergleichbare Bibliothek.</p>
       </div>
     </section>
     <section class="slide" aria-labelledby="browserpom" hidden>
-      <h2 id="browserpom">Vorstellung von BrowserPOM</h2>
-      <p class="todo"><strong>TODO</strong> · Diesen Abschnitt später ausarbeiten.</p>
+      <h2 id="browserpom">BrowserPOM</h2>
+      <div>
+        <section id="browserpom-model" class="browserpom-panel" aria-labelledby="browserpom-model-title">
+          <h3 id="browserpom-model-title">Seiten und Komponenten</h3>
+          <div class="browserpom-model-grid">
+            <div class="composition-column browserpom-roles">
+              <dl>
+                <dt><code>PageObject</code></dt>
+                <dd>Repräsentiert eine ganze Seite und enthält typischerweise ihre fachlichen Keywords.</dd>
+                <dt><code>UIObject</code></dt>
+                <dd>Repräsentiert ein wiederverwendbares UI-Element in einem PageObject oder einem anderen UIObject.</dd>
+              </dl>
+            </div>
+            <div class="composition-column browserpom-tree">
+              <ul class="composition-tree" aria-label="Hierarchie von PageObject und UIObject">
+                <li><div class="composition-node composition-root"><code>PageObject</code></div>
+                  <ul>
+                    <li><div class="composition-node"><code>UIObject</code><span class="composition-role">// kann ein einfaches generisches UIObject sein</span></div></li>
+                    <li><div class="composition-node"><code>UIObject</code><span class="composition-role">// kann ein komplexeres UIObject mit Unterelementen sein</span></div>
+                      <ul>
+                        <li><div class="composition-node"><code>UIObject</code></div></li>
+                        <li><div class="composition-node"><code>UIObject</code></div></li>
+                        <li><div class="composition-node"><code>UIObject</code></div></li>
+                        <li><div class="composition-node"><code>...</code></div></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="browserpom-keywords" class="browserpom-panel" aria-labelledby="browserpom-keywords-title" hidden>
+          <h3 id="browserpom-keywords-title">Fachliche Keywords auf Seitenebene</h3>
+          <p class="browserpom-intro">Der Test ruft „Talk einreichen“ auf. Das PageObject delegiert die Formularinteraktion an ein eigenes UIObject.</p>
+          <div class="browserpom-keyword-grid">
+            <div>
+              <div class="browserpom-keyword-call">
+                <h4 id="browserpom-keyword-call">Aufruf im Robot-Test</h4>
+                <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-keyword-call"><code><span class="robot-keyword">Talk einreichen</span>    <span class="robot-variable">${TITEL}</span>    Beispiele aus der Praxis</code></pre>
+              </div>
+              <h4 id="browserpom-page-code">PageObject · Talk einreichen</h4>
+              <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-page-code"><code><span class="robot-section">class</span> <span class="robot-name">TalkEinreichenPage</span>(PageObject):
+    formular = Einreichungsformular(<span class="robot-value">"#einreichung"</span>)
+
+    <span class="robot-setting">@keyword</span>(<span class="robot-value">"Talk einreichen"</span>)
+    <span class="robot-section">def</span> <span class="robot-keyword">talk_einreichen</span>(self, titel, beschreibung):
+        self.formular.ausfuellen(titel, beschreibung)
+        self.formular.absenden()</code></pre>
+            </div>
+            <div>
+              <h4 id="browserpom-form-code">UIObject · Formular bedienen</h4>
+              <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-form-code"><code><span class="robot-section">class</span> <span class="robot-name">Einreichungsformular</span>(UIObject):
+    <span class="robot-section">def</span> <span class="robot-keyword">__init__</span>(self, locator):
+        super().__init__(locator)
+        self.titel = UIObject(<span class="robot-value">"#titel"</span>, parent=self)
+        self.kurzbeschreibung = UIObject(
+            <span class="robot-value">"#kurzbeschreibung"</span>, parent=self
+        )
+        self.einreichen = UIObject(<span class="robot-value">"#einreichen"</span>, parent=self)
+
+    <span class="robot-section">def</span> <span class="robot-keyword">ausfuellen</span>(self, titel, beschreibung):
+        self.browser.fill_text(str(self.titel), titel)
+        self.browser.fill_text(
+            str(self.kurzbeschreibung), beschreibung
+        )
+
+    <span class="robot-section">def</span> <span class="robot-keyword">absenden</span>(self):
+        self.browser.click(str(self.einreichen))</code></pre>
+            </div>
+          </div>
+        </section>
+        <section id="browserpom-robot" class="browserpom-panel" aria-labelledby="browserpom-robot-title" hidden>
+          <h3 id="browserpom-robot-title">Robot Framework mit der Browser Library</h3>
+          <p class="browserpom-intro">Verschachtelte UI Objects als Robot-Variablen liefern die vollständige Locator-Kette.</p>
+          <pre class="robot-test browserpom-test" tabindex="0" aria-label="Robot-Framework-Test zur Talk-Einreichung"><code><span class="robot-section">*** Settings ***</span>
+<span class="robot-setting">Library</span>          BrowserPOM
+<span class="robot-setting">Library</span>          pages/TalkEinreichenPage.py
+<span class="robot-setting">Library</span>          pages/TalksPage.py
+<span class="robot-setting">Test Setup</span>       <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/talks/new</span>
+<span class="robot-setting">Test Teardown</span>    <span class="robot-keyword">Close Page</span>
+
+<span class="robot-section">*** Variables ***</span>
+<span class="robot-variable">${TITEL}</span>    Automatisierung im Alltag
+
+<span class="robot-section">*** Test Cases ***</span>
+<span class="robot-name">Talk einreichen und wiederfinden</span>
+    <span class="robot-keyword">Fill Text</span>    <span class="robot-variable">${TalkEinreichenPage.formular.titel}</span>               <span class="robot-variable">${TITEL}</span>
+    <span class="robot-keyword">Fill Text</span>    <span class="robot-variable">${TalkEinreichenPage.formular.kurzbeschreibung}</span>    Beispiele aus der Praxis
+    <span class="robot-keyword">Click</span>        <span class="robot-variable">${TalkEinreichenPage.formular.einreichen}</span>
+    <span class="robot-keyword">Get Text</span>     <span class="robot-variable">${TalksPage.liste.talk[0].titel}</span>                    ==    <span class="robot-variable">${TITEL}</span>
+    <span class="robot-keyword">Get Text</span>     <span class="robot-variable">${TalksPage.liste.talk["Automatisierung"].titel}</span>    ==    <span class="robot-variable">${TITEL}</span></code></pre>
+        </section>
+        <p id="browserpom-live" class="browserpom-sources" hidden><a href="https://hasanalpzengin.github.io/robotframework-browserpom/" target="_blank" rel="noopener">Dokumentation</a> · <a href="https://github.com/hasanalpzengin/robotframework-browserpom" target="_blank" rel="noopener">GitHub</a> · Weiter zur Live-Demo</p>
+      </div>
     </section>
   </main>
 
@@ -841,9 +1038,9 @@ def remove_selection(self, label):
     <progress id="progress" value="1" aria-label="Fortschritt der Präsentation"></progress>
     <output id="position"></output>
     <div>
-      <span id="motivation-navigation" hidden>
-        <button id="step-up" type="button" aria-label="Vorheriger Motivationsschritt">↑</button>
-        <button id="step-down" type="button" aria-label="Nächster Motivationsschritt">↓</button>
+      <span id="subslide-navigation" hidden>
+        <button id="step-up" type="button" aria-label="Vorherige Teilfolie">↑</button>
+        <button id="step-down" type="button" aria-label="Nächste Teilfolie">↓</button>
       </span>
       <button id="next" type="button" aria-label="Nächste Folie">→</button>
     </div>
@@ -855,6 +1052,7 @@ def remove_selection(self, label):
     const next = document.querySelector('#next');
     const progress = document.querySelector('#progress');
     const position = document.querySelector('#position');
+    const savedSlide = history.state?.browserpom;
     let current = 0;
     const suiteSlide = document.querySelector('.suite-example');
     const suiteDuplicated = suiteSlide.querySelector('.suite-duplicated');
@@ -882,10 +1080,28 @@ def remove_selection(self, label):
         ? [{ panel }, { panel, secondStage: true }]
         : [{ panel }],
     );
-    const motivationNavigation = document.querySelector('#motivation-navigation');
+    const subslideNavigation = document.querySelector('#subslide-navigation');
     const stepUp = document.querySelector('#step-up');
     const stepDown = document.querySelector('#step-down');
-    let motivationStep = 0;
+    let motivationStep = Math.max(0, Math.min(savedSlide?.motivationStep ?? 0, motivationSteps.length - 1));
+    const dropdownSlide = document.querySelector('[aria-labelledby="dropdown-demo"]');
+    const compositionSlide = document.querySelector('[aria-labelledby="page-composition"]');
+    const browserpomSlide = document.querySelector('[aria-labelledby="browserpom"]');
+    const browserpomPanels = [...browserpomSlide.querySelectorAll('.browserpom-panel')];
+    const lastBrowserpomStep = browserpomPanels.length - 1;
+    let browserpomStep = Math.max(0, Math.min(
+      savedSlide?.browserpomStep ?? (savedSlide?.browserpomRobotRevealed ? 1 : 0),
+      lastBrowserpomStep,
+    ));
+    const browserpomLive = document.querySelector('#browserpom-live');
+    const ixNewDemo = document.querySelector('#ix-select-new-demo');
+    const compositionTest = document.querySelector('#composition-test');
+    const revealPanels = new Map([
+      [dropdownSlide, ixNewDemo],
+      [compositionSlide, compositionTest],
+    ]);
+    ixNewDemo.hidden = !(savedSlide?.dropdownStep > 0);
+    compositionTest.hidden = savedSlide?.compositionRevealed !== true;
     const flowUsername = loginFlowSlide.querySelector('.login-flow-username');
     const flowSocial = loginFlowSlide.querySelector('.login-flow-social');
     const flowPassword = loginFlowSlide.querySelector('.login-flow-password');
@@ -997,40 +1213,19 @@ def remove_selection(self, label):
 
     progress.max = slides.length;
 
-    function animateLocatorExtraction() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      const codePanel = suiteRefactored.querySelector('.robot-test');
-      const panelRect = codePanel.getBoundingClientRect();
-      const destinations = new Map([...codePanel.querySelectorAll('.locator-destination')]
-        .map(value => [value.textContent, value.getBoundingClientRect()]));
-      const arrival = parseFloat(getComputedStyle(suiteRefactored).getPropertyValue('--locator-arrival'));
-
-      codePanel.querySelectorAll('.literal-locator').forEach((locator, index) => {
-        const source = locator.getBoundingClientRect();
-        const target = destinations.get(locator.textContent);
-        const value = document.createElement('span');
-        value.className = 'locator-in-flight';
-        value.textContent = locator.textContent;
-        value.setAttribute('aria-hidden', 'true');
-        value.style.left = `${source.left - panelRect.left - codePanel.clientLeft + codePanel.scrollLeft}px`;
-        value.style.top = `${source.top - panelRect.top - codePanel.clientTop + codePanel.scrollTop}px`;
-        codePanel.append(value);
-
-        const delay = 675 + index * 65;
-        value.animate([
-          { opacity: 0, transform: 'translate(0, 0)' },
-          { opacity: 1, offset: .12 },
-          { opacity: 1, transform: `translate(${target.left - source.left}px, ${target.top - source.top}px)` },
-        ], { delay, duration: arrival - delay, easing: 'ease-in-out', fill: 'backwards' })
-          .addEventListener('finish', () => value.remove());
-      });
-    }
-
     function showSlide(index) {
-      const wasShowingSuiteVariables = !motivationSlide.hidden && !suiteSlide.hidden && !suiteRefactored.hidden;
       const wasShowingLoginFlow = !motivationSlide.hidden && !loginFlowSlide.hidden;
       current = Math.max(0, Math.min(index, slides.length - 1));
+      history.replaceState({
+        ...history.state,
+        browserpom: {
+          slide: current,
+          motivationStep,
+          dropdownStep: ixNewDemo.hidden ? 0 : 1,
+          compositionRevealed: !compositionTest.hidden,
+          browserpomStep,
+        },
+      }, '');
       const showingMotivation = slides[current] === motivationSlide;
       const { panel, secondStage = false } = showingMotivation ? motivationSteps[motivationStep] : {};
       const showSuiteVariables = panel === suiteSlide && secondStage;
@@ -1042,10 +1237,6 @@ def remove_selection(self, label):
       });
       suiteDuplicated.hidden = showSuiteVariables;
       suiteRefactored.hidden = !showSuiteVariables;
-      if (wasShowingSuiteVariables && !showSuiteVariables) {
-        suiteRefactored.querySelectorAll('.locator-in-flight').forEach(value => value.remove());
-      }
-      if (showSuiteVariables && !wasShowingSuiteVariables) animateLocatorExtraction();
       if (panel === loginFlowSlide) {
         const wasSecondStage = loginFlowSlide.dataset.stage === 'login';
         if (!wasShowingLoginFlow || wasSecondStage !== secondStage) startLoginFlow(secondStage);
@@ -1057,9 +1248,20 @@ def remove_selection(self, label):
       position.setAttribute('aria-label', `Folie ${current + 1} von ${slides.length}`);
       previous.disabled = current === 0;
       next.disabled = current === slides.length - 1;
-      motivationNavigation.hidden = !showingMotivation;
-      stepUp.disabled = motivationStep === 0;
-      stepDown.disabled = motivationStep === motivationSteps.length - 1;
+      const showingBrowserpom = slides[current] === browserpomSlide;
+      browserpomPanels.forEach((browserpomPanel, panelIndex) => {
+        browserpomPanel.hidden = panelIndex !== browserpomStep;
+      });
+      browserpomLive.hidden = browserpomStep !== lastBrowserpomStep;
+      const revealPanel = revealPanels.get(slides[current]);
+      subslideNavigation.hidden = !showingMotivation && !showingBrowserpom && !revealPanel;
+      if (showingBrowserpom) {
+        stepUp.disabled = browserpomStep === 0;
+        stepDown.disabled = browserpomStep === lastBrowserpomStep;
+      } else {
+        stepUp.disabled = revealPanel ? revealPanel.hidden : motivationStep === 0;
+        stepDown.disabled = revealPanel ? !revealPanel.hidden : motivationStep === motivationSteps.length - 1;
+      }
 
       if (panel === loginSlide) {
         if (loginTimer === undefined) animateLogin(0);
@@ -1074,7 +1276,20 @@ def remove_selection(self, label):
       showSlide(current + direction);
     }
 
-    function moveMotivation(direction) {
+    function moveSubslide(direction) {
+      if (slides[current] === browserpomSlide) {
+        browserpomStep = Math.max(0, Math.min(browserpomStep + direction, lastBrowserpomStep));
+        showSlide(current);
+        return;
+      }
+
+      const revealPanel = revealPanels.get(slides[current]);
+      if (revealPanel) {
+        revealPanel.hidden = direction < 0;
+        showSlide(current);
+        return;
+      }
+
       const destination = motivationStep + direction;
       if (destination < 0 || destination >= motivationSteps.length) return;
       const codeHadFocus = suiteSlide.contains(document.activeElement);
@@ -1087,38 +1302,39 @@ def remove_selection(self, label):
 
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
-    stepUp.addEventListener('click', () => moveMotivation(-1));
-    stepDown.addEventListener('click', () => moveMotivation(1));
+    stepUp.addEventListener('click', () => moveSubslide(-1));
+    stepDown.addEventListener('click', () => moveSubslide(1));
 
-    const selectDemo = document.querySelector('.ix-select-demo');
-    function connectDemoKeyboard() {
-      selectDemo.contentDocument?.addEventListener('keydown', returnToSlideNavigation, true);
-    }
-
-    function returnToSlideNavigation(event) {
-      if (event.key === 'Escape') {
-        // Let iX handle Escape before moving focus out of the iframe.
-        requestAnimationFrame(() => {
-          if (document.activeElement === selectDemo) next.focus();
-        });
+    document.querySelectorAll('.ix-select-demo').forEach(demo => {
+      function connectDemoKeyboard() {
+        demo.contentDocument?.addEventListener('keydown', returnToSlideNavigation, true);
       }
-    }
 
-    selectDemo.addEventListener('load', connectDemoKeyboard);
-    connectDemoKeyboard();
+      function returnToSlideNavigation(event) {
+        if (event.key === 'Escape') {
+          // Let iX handle Escape before moving focus out of the iframe.
+          requestAnimationFrame(() => {
+            if (document.activeElement === demo) next.focus();
+          });
+        }
+      }
+
+      demo.addEventListener('load', connectDemoKeyboard);
+      connectDemoKeyboard();
+    });
 
     document.addEventListener('keydown', (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         move(event.key === 'ArrowRight' ? 1 : -1);
-      } else if (slides[current] === motivationSlide && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+      } else if (!subslideNavigation.hidden && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
         event.preventDefault();
-        moveMotivation(event.key === 'ArrowDown' ? 1 : -1);
+        moveSubslide(event.key === 'ArrowDown' ? 1 : -1);
       }
     });
 
-    showSlide(0);
+    showSlide(savedSlide?.slide ?? 0);
   </script>
 </body>
 </html>
