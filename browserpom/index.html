@@ -421,7 +421,7 @@
       font-size: .875rem;
     }
 
-    .login-flow-slide .login-flow-social button:disabled { opacity: 1; }
+    .login-preview .login-flow-social button:disabled { opacity: 1; }
 
     .login-flow-enter {
       float: right;
@@ -839,16 +839,16 @@
     <span class="robot-comment"># ...</span></code></pre>
             </div>
           </div>
-          <div class="login-preview" role="group" aria-label="Login-Formular nach dem Druck auf Enter">
+          <div class="login-preview" role="group" aria-label="Ausgangszustand des Login-Formulars">
             <div>
               <h3>Anmelden</h3>
               <label>Benutzername
-                <input type="text" value="mia" readonly tabindex="-1">
+                <input type="text" readonly tabindex="-1">
               </label>
-              <label>Passwort
-                <input type="password" readonly tabindex="-1">
-              </label>
-              <button type="button" disabled>Anmelden</button>
+              <div class="login-flow-social">
+                <button type="button" disabled>Mit GitHub anmelden</button>
+                <button type="button" disabled>Mit Google anmelden</button>
+              </div>
             </div>
           </div>
         </div>
@@ -877,12 +877,11 @@
             <ul class="composition-tree" aria-label="Frontend der Talk-Einreichung">
               <li><div class="composition-node composition-root"><span>Call for Talks · FAQT User Group</span><span class="composition-role">Seite</span></div>
                 <ul>
-                  <li><div class="composition-node composition-app"><span>Einreichungsformular <code>&lt;form&gt;</code></span><span class="composition-role">App-Komponente</span></div>
+                  <li><div class="composition-node composition-app"><span>Einreichungsdialog <code>&lt;dialog&gt;</code></span><span class="composition-role">App-Komponente</span></div>
                     <p class="composition-origin">Externe Elemente · Siemens iX</p>
-                    <ul aria-label="Externe Elemente aus Siemens iX">
+                    <ul aria-label="Externe Elemente · Siemens iX">
                       <li><div class="composition-node"><span>Talk-Titel</span><code>&lt;ix-input&gt;</code></div></li>
                       <li><div class="composition-node"><span>Kurzbeschreibung</span><code>&lt;ix-textarea&gt;</code></div></li>
-                      <li><div class="composition-node"><span>Themen</span><code>&lt;ix-select&gt;</code></div></li>
                       <li><div class="composition-node"><span>Einreichen</span><code>&lt;ix-button&gt;</code></div></li>
                     </ul>
                   </li>
@@ -893,15 +892,14 @@
           <div id="composition-test" class="composition-column" hidden>
             <h3>Testautomatisierung</h3>
             <ul class="composition-tree" aria-label="Page Object und UI Objects der Talk-Einreichung">
-              <li><div class="composition-node composition-root"><code>TalkEinreichenPage</code><span class="composition-role">Page Object</span></div>
+              <li><div class="composition-node composition-root"><code>TalksPage</code><span class="composition-role">Page Object</span></div>
                 <ul>
-                  <li><div class="composition-node composition-app"><code>Einreichungsformular</code><span class="composition-role">App-eigenes UI Object</span></div>
-                    <p class="composition-origin">UI Objects aus gemeinsamer Bibliothek</p>
-                    <ul aria-label="UI Objects aus gemeinsamer Bibliothek">
-                      <li><div class="composition-node"><span>titel</span><code>IXInput</code></div></li>
-                      <li><div class="composition-node"><span>kurzbeschreibung</span><code>IXTextarea</code></div></li>
-                      <li><div class="composition-node"><span>themen</span><code>IXSelect</code></div></li>
-                      <li><div class="composition-node"><span>einreichen</span><code>IXButton</code></div></li>
+                  <li><div class="composition-node composition-app"><code>TalkCreationDialog</code><span class="composition-role">App-eigenes UI Object</span></div>
+                    <p class="composition-origin">Direkte UI Objects des Dialogs</p>
+                    <ul aria-label="Direkte UI Objects des Dialogs">
+                      <li><div class="composition-node"><code>title_input</code><code>IXInput</code></div></li>
+                      <li><div class="composition-node"><code>description_input</code><code>IXTextArea</code></div></li>
+                      <li><div class="composition-node"><code>save_button</code><code>IXButton</code></div></li>
                     </ul>
                   </li>
                 </ul>
@@ -969,41 +967,44 @@
         </section>
         <section id="browserpom-keywords" class="browserpom-panel" aria-labelledby="browserpom-keywords-title" hidden>
           <h3 id="browserpom-keywords-title">Fachliche Keywords auf Seitenebene</h3>
-          <p class="browserpom-intro">Der Test ruft „Talk einreichen“ auf. Das PageObject delegiert die Formularinteraktion an ein eigenes UIObject.</p>
+          <p class="browserpom-intro">„Add New Talk“ öffnet den Dialog, delegiert das Ausfüllen an dessen UI Object und sendet den Talk ab.</p>
           <div class="browserpom-keyword-grid">
             <div>
               <div class="browserpom-keyword-call">
                 <h4 id="browserpom-keyword-call">Aufruf im Robot-Test</h4>
-                <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-keyword-call"><code><span class="robot-keyword">Talk einreichen</span>    <span class="robot-variable">${TITEL}</span>    Beispiele aus der Praxis</code></pre>
+                <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-keyword-call"><code><span class="robot-keyword">Add New Talk</span>    <span class="robot-variable">${TITLE}</span>    <span class="robot-variable">${DESCRIPTION}</span></code></pre>
               </div>
-              <h4 id="browserpom-page-code">PageObject · Talk einreichen</h4>
-              <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-page-code"><code><span class="robot-section">class</span> <span class="robot-name">TalkEinreichenPage</span>(PageObject):
-    formular = Einreichungsformular(<span class="robot-value">"#einreichung"</span>)
+              <h4 id="browserpom-page-code"><code>TalksPage.py</code></h4>
+              <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-page-code"><code><span class="robot-section">class</span> <span class="robot-name">TalksPage</span>(PageObject):
+    create_button = UIObject(<span class="robot-value">"#create-talk"</span>)
+    creation_dialog = TalkCreationDialog(<span class="robot-value">"#talk-creation"</span>)
+    talk_titles = UIObject(<span class="robot-value">"#talks .talk-title"</span>)
 
-    <span class="robot-setting">@keyword</span>(<span class="robot-value">"Talk einreichen"</span>)
-    <span class="robot-section">def</span> <span class="robot-keyword">talk_einreichen</span>(self, titel, beschreibung):
-        self.formular.ausfuellen(titel, beschreibung)
-        self.formular.absenden()</code></pre>
+    <span class="robot-setting">@keyword</span>
+    <span class="robot-section">def</span> <span class="robot-keyword">add_new_talk</span>(self, title, description):
+        self.browser.click(str(self.create_button))
+        dialog = self.creation_dialog
+        dialog.fill_out_talk_creation_form(title, description)
+        self.browser.click(str(dialog.save_button))</code></pre>
             </div>
             <div>
-              <h4 id="browserpom-form-code">UIObject · Formular bedienen</h4>
-              <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-form-code"><code><span class="robot-section">class</span> <span class="robot-name">Einreichungsformular</span>(UIObject):
-    <span class="robot-section">def</span> <span class="robot-keyword">__init__</span>(self, locator):
-        super().__init__(locator)
-        self.titel = UIObject(<span class="robot-value">"#titel"</span>, parent=self)
-        self.kurzbeschreibung = UIObject(
-            <span class="robot-value">"#kurzbeschreibung"</span>, parent=self
+              <h4 id="browserpom-form-code"><code>TalkCreationDialog.py</code></h4>
+              <pre class="robot-test browserpom-test" tabindex="0" aria-labelledby="browserpom-form-code"><code><span class="robot-section">class</span> <span class="robot-name">TalkCreationDialog</span>(UIObject):
+    <span class="robot-section">def</span> <span class="robot-keyword">__init__</span>(self, locator, parent=None):
+        super().__init__(locator, parent=parent)
+        self.title_input = IXInput(
+            <span class="robot-value">"ix-input#title &gt;&gt; input"</span>, parent=self
         )
-        self.einreichen = UIObject(<span class="robot-value">"#einreichen"</span>, parent=self)
-
-    <span class="robot-section">def</span> <span class="robot-keyword">ausfuellen</span>(self, titel, beschreibung):
-        self.browser.fill_text(str(self.titel), titel)
-        self.browser.fill_text(
-            str(self.kurzbeschreibung), beschreibung
+        self.description_input = IXTextArea(
+            <span class="robot-value">"ix-textarea#description &gt;&gt; textarea"</span>, parent=self
+        )
+        self.save_button = IXButton(
+            <span class="robot-value">"ix-button#submit-talk"</span>, parent=self
         )
 
-    <span class="robot-section">def</span> <span class="robot-keyword">absenden</span>(self):
-        self.browser.click(str(self.einreichen))</code></pre>
+    <span class="robot-section">def</span> <span class="robot-keyword">fill_out_talk_creation_form</span>(self, title, description):
+        self.browser.fill_text(str(self.title_input), title)
+        self.browser.fill_text(str(self.description_input), description)</code></pre>
             </div>
           </div>
         </section>
@@ -1012,21 +1013,26 @@
           <p class="browserpom-intro">Verschachtelte UI Objects als Robot-Variablen liefern die vollständige Locator-Kette.</p>
           <pre class="robot-test browserpom-test" tabindex="0" aria-label="Robot-Framework-Test zur Talk-Einreichung"><code><span class="robot-section">*** Settings ***</span>
 <span class="robot-setting">Library</span>          BrowserPOM
-<span class="robot-setting">Library</span>          pages/TalkEinreichenPage.py
 <span class="robot-setting">Library</span>          pages/TalksPage.py
-<span class="robot-setting">Test Setup</span>       <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/talks/new</span>
+<span class="robot-setting">Test Setup</span>       <span class="robot-keyword">New Page</span>    <span class="robot-value">https://example.test/talks</span>
 <span class="robot-setting">Test Teardown</span>    <span class="robot-keyword">Close Page</span>
 
 <span class="robot-section">*** Variables ***</span>
-<span class="robot-variable">${TITEL}</span>    Automatisierung im Alltag
+<span class="robot-variable">${TITLE}</span>          Practical Automation
+<span class="robot-variable">${DESCRIPTION}</span>    Examples from everyday work
 
 <span class="robot-section">*** Test Cases ***</span>
-<span class="robot-name">Talk einreichen und wiederfinden</span>
-    <span class="robot-keyword">Fill Text</span>    <span class="robot-variable">${TalkEinreichenPage.formular.titel}</span>               <span class="robot-variable">${TITEL}</span>
-    <span class="robot-keyword">Fill Text</span>    <span class="robot-variable">${TalkEinreichenPage.formular.kurzbeschreibung}</span>    Beispiele aus der Praxis
-    <span class="robot-keyword">Click</span>        <span class="robot-variable">${TalkEinreichenPage.formular.einreichen}</span>
-    <span class="robot-keyword">Get Text</span>     <span class="robot-variable">${TalksPage.liste.talk[0].titel}</span>                    ==    <span class="robot-variable">${TITEL}</span>
-    <span class="robot-keyword">Get Text</span>     <span class="robot-variable">${TalksPage.liste.talk["Automatisierung"].titel}</span>    ==    <span class="robot-variable">${TITEL}</span></code></pre>
+<span class="robot-name">Create a Talk and Find It in the List</span>
+    <span class="robot-comment"># Open the dialog using the button on TalksPage.</span>
+    <span class="robot-keyword">Click</span>        <span class="robot-variable">${TalksPage.create_button}</span>
+    <span class="robot-comment"># Resolve the title input relative to the dialog and enter the title.</span>
+    <span class="robot-keyword">Fill Text</span>    <span class="robot-variable">${TalksPage.creation_dialog.title_input}</span>          <span class="robot-variable">${TITLE}</span>
+    <span class="robot-comment"># Fill the description using the same nested locator pattern.</span>
+    <span class="robot-keyword">Fill Text</span>    <span class="robot-variable">${TalksPage.creation_dialog.description_input}</span>    <span class="robot-variable">${DESCRIPTION}</span>
+    <span class="robot-comment"># Save the talk using the button inside the dialog.</span>
+    <span class="robot-keyword">Click</span>        <span class="robot-variable">${TalksPage.creation_dialog.save_button}</span>
+    <span class="robot-comment"># Filter the talk titles by text and assert that the saved title matches.</span>
+    <span class="robot-keyword">Get Text</span>     <span class="robot-variable">${TalksPage.talk_titles["Practical Automation"]}</span>    ==    <span class="robot-variable">${TITLE}</span></code></pre>
         </section>
         <p id="browserpom-live" class="browserpom-sources" hidden><a href="https://hasanalpzengin.github.io/robotframework-browserpom/" target="_blank" rel="noopener">Dokumentation</a> · <a href="https://github.com/hasanalpzengin/robotframework-browserpom" target="_blank" rel="noopener">GitHub</a> · Weiter zur Live-Demo</p>
       </div>
